@@ -179,3 +179,10 @@ Réponses : en français, courtes, un geste à la fois, comme « à un enfant de
   Rappel : padel_public (direct) se met à jour à l'ouverture de l'appli même sans modification ; un padel_sync ancien n'est donc pas forcément un souci.
 - n°716 (29/11, demande de Yann) : **P500 → demi-finales et finale en B2 par défaut** (2 sets à 6 jeux, point décisif, super tie-break), fonction p5Auto appelée dans render :
   une seule fois par tournoi (S.rfP5), seulement si S.cat=="P500", si SF/F pas déjà réglés et si aucun score de tableau n'existe. Ensuite Yann change à la main s'il veut (jamais écrasé).
+- n°717-719 (30/11-1/12) : la pastille verte du menu qui glissait (pp-pill) se décalait sur iPad (menu qui défile, souris) → SUPPRIMÉE au n°719 : le bouton choisi est coloré directement (#tabs button.on). Ne pas la remettre.
+- n°718 : réseau faible → cadre ORANGE « 📶 Pas de réseau en ce moment » (SBNET, sbNet), badge « Pas de réseau · gardé sur l'iPad », envoi coupé au bout de 40 s, nouvel essai toutes les 30 s.
+- n°720 (1/12, accord de Yann) : formules proposées : au moins floor(n/2) équipes au tableau (17 paires → « 3 poules de 4 + 5 TS, 1 qualifié » conseillée) ;
+  tirage : les qualifiés face à un exempt sont aussi tirés (drawPlan, groupe « B ») + recherche par échanges → 63 formules à risque « même poule avant la finale » → 13 (impossibles à éviter, signalées en orange) ;
+  **sauvegarde légère** : seules les parties modifiées (S, ARCH, DB, JA, empreintes SB.sh) partent via la fonction Supabase `padel_sync_merge` (supabase/sync-merge.sql, installée le 1/12 avec son accord) ; repli automatique sur l'envoi complet.
+- n°721 (1/12, ménage validé « Tout ») : Paramètres : « Synchronisation entre appareils » et « Changer d'appareil » dans la carte « Mes sauvegardes » ;
+  Tableau : « Réglages du tableau » dans ⚡ Actions (carte affichée seulement si OP.tbs) ; phrases en double retirées ; plus de bouton « Ouvrir les réglages › » (nxStep).
