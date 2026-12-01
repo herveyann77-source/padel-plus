@@ -188,3 +188,12 @@ Réponses : en français, courtes, un geste à la fois, comme « à un enfant de
   Tableau : « Réglages du tableau » dans ⚡ Actions (carte affichée seulement si OP.tbs) ; phrases en double retirées ; plus de bouton « Ouvrir les réglages › » (nxStep).
 - n°722 (1/12, choix D de Yann) : **survol à la souris** des lignes (À faire, tournois, Indemnisation, tableaux) : fond bleu ciel rgba(47,91,255,.13) + trait bleu marine 5 px à gauche (var --hvb), à la place du vert fluo pâle (« kaki »). Bleu/gris trop légers refusés : il faut que ça se voie.
 - n°723 (1/12, accord de Yann) : **survol du menu** identique partout (Accueil/Tournois/Communication, Paramètres ET les boutons rangés dans « Plus ») : fond blanc rgba(255,255,255,.20) + fin contour blanc ; avant, les boutons de « Plus » étaient en vert pâle. Le bouton choisi reste vert balle.
+- n°724 (1/12, Yann a choisi la « version Design » après l'avoir comparée côte à côte, « OK, publie ») : **couche Design** ajoutée en fin d'index.html
+  (`<style id="dz-design">` + GSAP 3.15.1 + script « couche Design », qui enveloppe render() sans toucher aux données) :
+  police Manrope (intégrée), chiffres alignés, ombres douces, cartes qui se soulèvent au survol, boutons qui s'enfoncent, entrée de page en fondu (GSAP),
+  pastille qui glisse sous les onglets Poule A/B/C (PAS dans le menu : la pastille du menu reste fixe, cf. n°719), score qui apparaît avec rebond + étincelles,
+  fenêtres qui s'ouvrent en douceur, tableau de poule sur fond blanc (couleur de poule en en-tête et bande gauche). Menu : le bouton choisi est une pastille
+  blanche translucide avec icône vert balle (remplace le vert balle plein du n°723). Animations coupées si « réduire les animations ».
+  **Formule** : ordre Format · Pistes / Équipes · Têtes de série / Poules · Qualifiés / Réglages avancés / « matchs de classement ? » tout en bas.
+  Sources de la couche (non publiées) : outils taste-skill, impeccable, React Bits (ClickSpark, CountUp), gsap-skills, transitions.dev, Playwright CLI, designlang.
+  Prochaine étape validée par Yann : **grand ménage du code** (designlang : ~1 400 !important, ~75 % de CSS inutilisé, ~9 000 déclarations en double), par petites étapes + banc d'essai, sans changement visible.
