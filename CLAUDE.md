@@ -197,3 +197,10 @@ Réponses : en français, courtes, un geste à la fois, comme « à un enfant de
   **Formule** : ordre Format · Pistes / Équipes · Têtes de série / Poules · Qualifiés / Réglages avancés / « matchs de classement ? » tout en bas.
   Sources de la couche (non publiées) : outils taste-skill, impeccable, React Bits (ClickSpark, CountUp), gsap-skills, transitions.dev, Playwright CLI, designlang.
   Prochaine étape validée par Yann : **grand ménage du code** (designlang : ~1 400 !important, ~75 % de CSS inutilisé, ~9 000 déclarations en double), par petites étapes + banc d'essai, sans changement visible.
+
+## Ajouts du 2/12 (n°725-729)
+- n°725-727 : **nouveau logo 23A** (balle en trait fin dégradé vert #c8f03c → turquoise #22d3b6, traits de vitesse, PADEL+ en Unbounded, fond #0b1030), choisi parmi 36 propositions. Icône iPad = logo entier, fichiers `logo23-180/192/512/maskable.png` (nouveau nom pour forcer l'iPad à recharger).
+- ⚠ Ne JAMAIS faire supprimer l'icône à Yann (ça efface les données de l'iPad ; le 2/12 il a fallu tout récupérer du cloud, version 1823).
+- n°728 : clé publique du cloud pré-remplie (SBKEY0) → pour se reconnecter, seulement email + mot de passe.
+- n°729 : couleurs accordées au logo (bloc `<style id="logo23">` en fin de page) : menu bleu nuit, repère turquoise sur l'onglet choisi, gros boutons et vainqueurs en vert → turquoise.
+- Vidéos d'aide joueurs « Envoyer mon score » et « Suivre le tournoi en direct » : FAITES (aide/, n°724).
