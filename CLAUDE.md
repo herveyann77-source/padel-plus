@@ -186,3 +186,4 @@ Réponses : en français, courtes, un geste à la fois, comme « à un enfant de
   **sauvegarde légère** : seules les parties modifiées (S, ARCH, DB, JA, empreintes SB.sh) partent via la fonction Supabase `padel_sync_merge` (supabase/sync-merge.sql, installée le 1/12 avec son accord) ; repli automatique sur l'envoi complet.
 - n°721 (1/12, ménage validé « Tout ») : Paramètres : « Synchronisation entre appareils » et « Changer d'appareil » dans la carte « Mes sauvegardes » ;
   Tableau : « Réglages du tableau » dans ⚡ Actions (carte affichée seulement si OP.tbs) ; phrases en double retirées ; plus de bouton « Ouvrir les réglages › » (nxStep).
+- n°722 (1/12, choix D de Yann) : **survol à la souris** des lignes (À faire, tournois, Indemnisation, tableaux) : fond bleu ciel rgba(47,91,255,.13) + trait bleu marine 5 px à gauche (var --hvb), à la place du vert fluo pâle (« kaki »). Bleu/gris trop légers refusés : il faut que ça se voie.
