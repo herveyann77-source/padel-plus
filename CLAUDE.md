@@ -211,3 +211,4 @@ Réponses : en français, courtes, un geste à la fois, comme « à un enfant de
   Réponses du guide 2027 retenues : JAP1 suffit du P25 au P100 (chapitre I), JAP2 dès le P250 ; P25 = 1 jour, P50 et + = 3 jours ; tableau final obligatoire (M et Mx, ≥ 1/2) au P250 seulement ; P100 = 1 piste min.
 - n°731 (accord de Yann) : l'ancien tableau « Les catégories en un coup d'œil » (fichUI) est RETIRÉ de Règlement FFT : la charte par catégorie (fkUI) le remplace (il ne veut pas de doublon). fichUI reste dans le code, non affichée.
 - n°732 (accord de Yann) : « Le détail par thème » RETIRÉ (wcUI, homUI, delUI, minUI plus affichées) ; dans la charte (fkUI) : encadré « 💡 Bon à savoir » (rétrogradation, WC P1000, WC forfait avant tirage, délais P1000+, jeunes gratuits) + « ✎ Modifier les limites de classement » (limUI). Règlement FFT = 4 rubriques.
+- n°733 (accord de Yann) : « Petit lexique de l'application » RETIRÉ de la page Plus (lexHtml reste dans le code, non affiché).
