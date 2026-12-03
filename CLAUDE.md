@@ -209,3 +209,4 @@ Réponses : en français, courtes, un geste à la fois, comme « à un enfant de
 - n°730 (accord de Yann, « formule 2 ») : Règlement FFT › **« La charte complète, catégorie par catégorie »** (fonction fkUI, variable FKC, juste sous « en un coup d'œil ») :
   on touche P25…P500, seule la fiche de la catégorie s'affiche (qui peut jouer, formule et matchs, balles, organisation, administratif). Limites et prix repris des réglages (lim, homoE).
   Réponses du guide 2027 retenues : JAP1 suffit du P25 au P100 (chapitre I), JAP2 dès le P250 ; P25 = 1 jour, P50 et + = 3 jours ; tableau final obligatoire (M et Mx, ≥ 1/2) au P250 seulement ; P100 = 1 piste min.
+- n°731 (accord de Yann) : l'ancien tableau « Les catégories en un coup d'œil » (fichUI) est RETIRÉ de Règlement FFT : la charte par catégorie (fkUI) le remplace (il ne veut pas de doublon). fichUI reste dans le code, non affichée.
