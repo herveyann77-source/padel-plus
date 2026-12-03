@@ -204,3 +204,8 @@ Réponses : en français, courtes, un geste à la fois, comme « à un enfant de
 - n°728 : clé publique du cloud pré-remplie (SBKEY0) → pour se reconnecter, seulement email + mot de passe.
 - n°729 : couleurs accordées au logo (bloc `<style id="logo23">` en fin de page) : menu bleu nuit, repère turquoise sur l'onglet choisi, gros boutons et vainqueurs en vert → turquoise.
 - Vidéos d'aide joueurs « Envoyer mon score » et « Suivre le tournoi en direct » : FAITES (aide/, n°724).
+
+## Ajouts du 3/12 (n°730)
+- n°730 (accord de Yann, « formule 2 ») : Règlement FFT › **« La charte complète, catégorie par catégorie »** (fonction fkUI, variable FKC, juste sous « en un coup d'œil ») :
+  on touche P25…P500, seule la fiche de la catégorie s'affiche (qui peut jouer, formule et matchs, balles, organisation, administratif). Limites et prix repris des réglages (lim, homoE).
+  Réponses du guide 2027 retenues : JAP1 suffit du P25 au P100 (chapitre I), JAP2 dès le P250 ; P25 = 1 jour, P50 et + = 3 jours ; tableau final obligatoire (M et Mx, ≥ 1/2) au P250 seulement ; P100 = 1 piste min.
