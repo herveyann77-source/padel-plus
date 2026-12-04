@@ -230,3 +230,5 @@ Réponses : en français, courtes, un geste à la fois, comme « à un enfant de
   « Vainqueur T1 n°2 » / « Entre au tour 2 » (wvPrev) ; Vue TV : seulement les vrais matchs ; traits de l'arbre (data-wv) ; cases espacées (gap 34 px).
   Matchs de classement : onglets distincts « Perdants tour 1 · 21e à 24e », … « Perdants des quarts », « Perdants des demies » (wvGrp, barre .wvbar) ; perdants regroupés sans cases vides (perdant n°1 contre n°2…).
 - n°748 : tirage conforme au guide FFT 2027 ch. I : TS1 en bas, TS2 en haut (placées, jamais tirées), puis chapeaux 3-4, 5-8, 9-12, 13-16, 17-24 (wvLay).
+- n°749 : liste des tournois : repère devant chaque tournoi H bleu (Messieurs) / F rose (Dames) / MX violet (Mixte) (genBdg, style v749).
+- n°750 : Vue TV, tableau à vagues : 3 tours à la fois en grand (tour en cours + 2 suivants), glisse d'un cran dès qu'un tour est fini (tvBracket : r0, NW, fsW).
