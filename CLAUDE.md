@@ -232,3 +232,8 @@ Réponses : en français, courtes, un geste à la fois, comme « à un enfant de
 - n°748 : tirage conforme au guide FFT 2027 ch. I : TS1 en bas, TS2 en haut (placées, jamais tirées), puis chapeaux 3-4, 5-8, 9-12, 13-16, 17-24 (wvLay).
 - n°749 : liste des tournois : repère devant chaque tournoi H bleu (Messieurs) / F rose (Dames) / MX violet (Mixte) (genBdg, style v749).
 - n°750 : Vue TV, tableau à vagues : 3 tours à la fois en grand (tour en cours + 2 suivants), glisse d'un cran dès qu'un tour est fini (tvBracket : r0, NW, fsW).
+- n°751 : tirage du tableau à vagues réellement appliqué (S.bo contenait des -1 → il était ignoré, le tableau restait dans l'ordre de départ).
+- n°752 : PHILOSOPHIE DE YANN (tous ses tableaux à vagues) : les éliminés jouent leurs matchs de classement le plus vite possible pour rentrer chez eux ; jamais plus de 2 matchs d'attente entre deux matchs d'une équipe.
+  Planning : orga « 🏠 Éliminés d'abord » (défaut, S.porg) / « 🏆 Tableau d'abord » ; à heure égale, équipes qui attendent depuis le plus longtemps d'abord (FIFO), puis classement ;
+  matchs de places ≥ 9e n'attendent plus la finale ; perdants d'un tour (blocs …W r) attendent seulement leurs 2 matchs d'origine. Vérifié : 24 équipes / 5 tours / 5 pistes → attente max 1,3 match, fin 17h.
+- n°753 : « ⭐ Mes formules » dans Nouveau tournoi (étape La formule, filtrées par nombre d'équipes) : formules de Yann prêtes (FML0 : 24 en 5 tours + 4 TS éliminés d'abord, 24 = 4×4 + 8 TS, 18 = 5×3 + 3 TS, 17 = 3×4 + 5 TS, 16 = 4×3 + 4 TS, 10, 9) + celles qu'il garde (bouton « ⭐ Garder » à côté de « ✏️ Modifier » dans Réglages, JA.fmls).
