@@ -43,6 +43,8 @@ window.__verif = function () {
   // 7. Tous les onglets s'affichent sans plantage
   ["Équipes", "Tableau", "Planning", "Classement", "Communication", "Vue TV"].forEach(v => { try { go(v); render() } catch (e) { P.push("onglet " + v + " plante : " + e.message) } });
   go("Tableau");
+  // 8. le gardien de l'appli doit dire la même chose (pas de fausse alerte, pas d'oubli)
+  try { const G = gardeCheck().P; if (G.length && !P.length) P.push("fausse alerte du gardien : " + G[0]); if (!G.length && P.length) P.push("le gardien n'a rien vu alors que : " + P[0]) } catch (e) { P.push("gardien en panne : " + e.message) }
   return P;
 };
 
