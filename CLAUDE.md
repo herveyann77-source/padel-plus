@@ -34,6 +34,10 @@ Réponses : en français, courtes, un geste à la fois, comme « à un enfant de
 2. Vérifier la syntaxe des scripts (`node --check` sur chaque bloc `<script>`, sauf le JSON des 255 questions).
 3. Tester dans Chrome headless (Playwright, `/usr/bin/google-chrome`) : ouvrir index.html, cliquer « Préparer un tournoi »,
    puis `S.fmt="PT";S.n=24;S.p=4;S.q=2;S.nts=8;demo();save();inT=true;go('Équipes');sub='fiches';render()`, faire une capture.
+3b. **OBLIGATOIRE avant chaque publication (demande de Yann, 4/12 : « j'en ai marre des bugs »)** : `python3 banc-essai/gestes.py "" 1` (≈5 min, 88 tournois,
+   ~1 100 gestes de juge-arbitre : classement changé avant/après tirage, échanges, tirage annulé/refait, match lancé, tout joué) → doit finir par « PROBLÈMES 0 ».
+   Si la modif touche poules/tableau/classement : aussi `python3 banc-essai/run.py file:///home/claude/padel-plus/index.html 250`.
+   Toute nouveauté qui touche les données (tableau, poules, convocations, planning…) = ajouter son geste et sa vérification dans gestes.js (__verif).
 4. Montrer la capture à Yann, attendre son accord, commit + push sur main.
 5. Vérifier le ✓ vert de « pages build and deployment », puis que le site en ligne affiche le bon numéro.
 6. Lui dire : fermer complètement Padel+ et la rouvrir.
@@ -238,3 +242,6 @@ Réponses : en français, courtes, un geste à la fois, comme « à un enfant de
   matchs de places ≥ 9e n'attendent plus la finale ; perdants d'un tour (blocs …W r) attendent seulement leurs 2 matchs d'origine. Vérifié : 24 équipes / 5 tours / 5 pistes → attente max 1,3 match, fin 17h.
 - n°753 : « ⭐ Mes formules » dans Nouveau tournoi (étape La formule, filtrées par nombre d'équipes) : formules de Yann prêtes (FML0 : 24 en 5 tours + 4 TS éliminés d'abord, 24 = 4×4 + 8 TS, 18 = 5×3 + 3 TS, 17 = 3×4 + 5 TS, 16 = 4×3 + 4 TS, 10, 9) + celles qu'il garde (bouton « ⭐ Garder » à côté de « ✏️ Modifier » dans Réglages, JA.fmls).
 - n°755 (4/12, bug signalé par Yann) : tableau à vagues : si le classement des équipes change APRÈS le tirage, le tableau suit tout seul (wvFix : chaque équipe revient dans le bon tour/chapeau, les autres gardent leur place tirée ; S.bsd = classement au moment du tirage). Figé dès qu'un match du tableau est lancé ou joué (brStarted).
+- n°756 (4/12, après la demande de Yann « plus de bugs ») : **banc « gestes du juge-arbitre »** (banc-essai/gestes.js + gestes.py, fonction __verif = 7 contrôles de cohérence : numéros = classement, chaque équipe une fois au tableau, pas 2 fois au même tour, vainqueur au tour suivant, tour d'entrée = convocation, chapeaux, classement final, onglets).
+  Il a trouvé 2 bugs, corrigés : (1) tailles de tours avec exempt (ex. 12 équipes en 3 tours = [1,7,4] : l'équipe convoquée au tour 1 n'y jouait pas) → wvOK (pas d'exempt, au moins 2 équipes au tour 1), aussi pour les nombres choisis à la main ; (2) nombre IMPAIR de perdants d'un tour (ex. 13 équipes) → matchs de classement jamais jouables, le tournoi ne finissait pas → cases vides ajoutées.
+  Échange manuel de deux équipes de tours différents REFUSÉ (message : change son classement, tableau et convocation suivent).

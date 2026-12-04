@@ -2,7 +2,7 @@ import json,sys,time
 from playwright.sync_api import sync_playwright
 URL=sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:8765/index.html'
 LIM=int(sys.argv[2]) if len(sys.argv)>2 else 99999
-js=open('/home/claude/bench/banc.js',encoding='utf8').read()
+js=open('/home/claude/padel-plus/banc-essai/banc.js',encoding='utf8').read()
 res=[];t0=time.time()
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
@@ -24,7 +24,7 @@ with sync_playwright() as p:
             res.append(r)
         if i%25==0: print(i,round(time.time()-t0),'s',flush=True)
     b.close()
-json.dump(res,open('/home/claude/bench/resultats.json','w'),ensure_ascii=False,indent=0)
+json.dump(res,open('/tmp/resultats.json','w'),ensure_ascii=False,indent=0)
 bad=[r for r in res if r['err']]; warn=[r for r in res if r['warn']]
 print('TOTAL',len(res),'OK',len(res)-len(bad),'ERREURS',len(bad),'ALERTES',len(warn),'durée',round(time.time()-t0),'s')
 from collections import Counter
