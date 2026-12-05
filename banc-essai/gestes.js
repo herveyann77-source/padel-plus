@@ -76,6 +76,9 @@ window.__gestes = function (cfg) {
       setStat(M0.pk, "cours"); reclass("classement changé avec un match lancé");
       if (BK.slots.join() != before) out.err.push("le tableau a bougé alors qu'un match était lancé");
     }
+    // n°758 : forfait déclaré à l'avance pour une équipe dont l'adversaire n'est pas encore connu
+    let FF = -1;
+    if (cfg.n % 3 == 0) { FF = S.teams.findIndex((_, i) => ffNext(i) && !allMatches().some(m => (m.a == i || m.b == i) && m.a >= 0 && m.b >= 0 && m.a != null && m.b != null)); if (FF >= 0) { forfWO(FF); chk("forfait à l'avance") } }
     // on joue tout, avec un changement de classement au milieu
     let it = 0, mid = false;
     while (it++ < 300) {
@@ -87,6 +90,7 @@ window.__gestes = function (cfg) {
       if (!mid && it > 8) { mid = true; reclass("classement changé en plein tournoi") }
     }
     chk("tournoi terminé");
+    if (FF >= 0) allMatches().forEach(m => { if ((m.a == FF || m.b == FF) && m.a >= 0 && m.b >= 0) { const x = m.a == FF ? 0 : 1, o = m.a == FF ? m.b : m.a; if (!(S.teams[o] || {}).ff && (m.wo !== x || m.r.w !== 1 - x)) out.err.push("forfait à l'avance : match " + m.pk + " pas perdu par WO") } });
     const left = allMatches().filter(m => m.r.w == null);
     if (left.length) out.err.push(left.length + " match(s) jamais jouable(s)");
   } catch (e) { out.err.push("plantage : " + (e && e.stack || e).toString().slice(0, 300)) }
