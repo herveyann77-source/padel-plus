@@ -260,3 +260,11 @@ Réponses : en français, courtes, un geste à la fois, comme « à un enfant de
   **Arbre complet (fenêtre Tableau final)** : cases épurées (noms 17 px), taille calée sur la hauteur, défilement lent gauche ↔ droite (tbAuto, TBA ; un doigt = pause 10 s).
   **Inverser deux équipes depuis « Tout le tableau »** (⇄ tbsw, tbSwap) : seulement deux équipes qui n'ont rien joué/lancé (tbBusy), même tour, SANS effacer les autres scores (contrairement à setSlot/clrM).
   **Planning** : bouton « ▶ Lancer » sur chaque match prêt (plGo → launchPick, piste au choix).
+
+## Ajouts du 6/12 (n°764-765, P500 Dames/Messieurs Carré Padel)
+- n°764 : menu « ⚡ Actions » du Tableau : « Voir l'arbre complet » n'était plus touchable (la barre .pst a isolation:isolate → le titre « Finale » des colonnes passait devant) → `.pst:has(.jmenu,.jmov){z-index:90}`.
+  Arbre complet : défile SEULEMENT si l'arbre entier serait illisible (tbFit : scr = kf<.6 && kh>kf*1.15) ; sinon il tient sur l'écran (ex. 8 équipes).
+- n°765 : **WO dans le planning** (demande de Yann) : un match WO (plWO : m.wo sans score ni lancement, ffSide, ou équipe t.ff) = petit créneau de 15 min, cadre rouge pointillé « WO · pas de match » (frise .plbx.plwo, grille .plc.plwo) ; Yann verra plus tard comment gérer ce temps.
+  **Joueurs arrivés dans « Tout le tableau »** : 2 petits points par équipe (tbm-ars, vert = p.ar) avant le match ; les 4 arrivés → carte .tbm.rdy (cadre vert, bouton « ✓ Prêts · ▶ Lancer »).
+  **Arbre qui défile** : bouton « ⏸ Pause / ▶ Défiler » (#tbpz, tbPause, TBA.off, localStorage pp_tbauto), visible seulement quand ça défile.
+  **Cloud** : coupure du 6/12 à 15h13 = réponse de renouvellement perdue puis vieille clé renvoyée trop tard (« refresh_token_already_used / Possible abuse attempt » → session révoquée). sbToken : jusqu'à 4 essais immédiats (4-6 s chacun) avec la MÊME clé (le cloud l'accepte 10 s) ; pas de rechargement de page (controllerchange) pendant un renouvellement (sbRef).
