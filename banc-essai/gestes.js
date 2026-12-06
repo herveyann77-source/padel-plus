@@ -91,6 +91,8 @@ window.__gestes = function (cfg) {
     }
     chk("tournoi terminé");
     if (FF >= 0) allMatches().forEach(m => { if ((m.a == FF || m.b == FF) && m.a >= 0 && m.b >= 0) { const x = m.a == FF ? 0 : 1, o = m.a == FF ? m.b : m.a; if (!(S.teams[o] || {}).ff && (m.wo !== x || m.r.w !== 1 - x)) out.err.push("forfait à l'avance : match " + m.pk + " pas perdu par WO") } });
+    // n°767 : équipe forfait = dernière (N-ième), les autres de 1 à N-1
+    if (FF >= 0 && allMatches().every(m => m.r.w != null)) { const R = ranking(STG, BK), nT = R.length, rf = R.find(r => r.t == FF); if (!rf || rf.p != nT) out.err.push("forfait : l'équipe forfait n'est pas dernière (" + (rf && rf.p) + "e sur " + nT + ")"); if (R.some(r => r.t != FF && r.p >= nT)) out.err.push("forfait : une autre équipe est aussi dernière") }
     const left = allMatches().filter(m => m.r.w == null);
     if (left.length) out.err.push(left.length + " match(s) jamais jouable(s)");
   } catch (e) { out.err.push("plantage : " + (e && e.stack || e).toString().slice(0, 300)) }

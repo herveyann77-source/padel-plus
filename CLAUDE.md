@@ -272,3 +272,8 @@ Réponses : en français, courtes, un geste à la fois, comme « à un enfant de
   match prêt (4 joueurs arrivés, plRd) = cadre orange, bouton « ✓ Prêts · ▶ Lancer » (.rdy2) ; matchs finis grisés, score du vainqueur en case marine chiffre jaune.
   **« 👀 Les perdants · qui joue qui »** (option -9 dans le menu « 🏅 Matchs de classement ▾ », PERD, perdPage) : tous les matchs de classement sur une page,
   sections En cours / À lancer maintenant (points d'arrivée, prêts en premier, puis ordre du planning) / Bientôt / Terminés ; 🏆 = saisie du score (cupOpen), Lancer = launchPick. Les mini-tableaux restent.
+- n°767 (6/12, accord de Yann « Oui ») : **prénoms** : « Tout le tableau » et page des perdants = 2 joueurs l'un sous l'autre « NOM Prénom » (tbm-pp) ; planning = prénom en entier (plpp, data-nfit pour éviter l'initiale), lignes de la frise plus hautes (178 px min).
+  **Forfaits derniers** (règle de Yann) : ranking() enveloppe rankingBase() : équipe t.ff = place N (dernière, ex æquo s'il y en a plusieurs, lab « Forfait (WO) »), les autres remontent du nombre de forfaits placés avant elles. Banc gestes.js : vérification ajoutée.
+  **Matchs de classement** : plus d'onglets (Demi-finale, Finale, Match pour la Xe place) → toujours « Tout le tableau » (rView : chips seulement si B.base==1). Le tableau principal garde ses onglets.
+  **Alerte « équipes en retard »** (lateList) : n'affiche plus une équipe forfait (t.ff) ni une équipe qui a perdu un match par WO.
+  À FAIRE (accord de Yann) : vérifier le classement des perdants des premiers tours (tableau à vagues : places qui sautent, ex. 5 ex æquo 19e puis 20e) ; refaire l'ARBRE COMPLET (fenêtre « Voir l'arbre complet ») beaucoup plus joli et classe (image d'abord).
