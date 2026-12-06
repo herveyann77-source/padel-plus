@@ -268,3 +268,7 @@ Réponses : en français, courtes, un geste à la fois, comme « à un enfant de
   **Joueurs arrivés dans « Tout le tableau »** : 2 petits points par équipe (tbm-ars, vert = p.ar) avant le match ; les 4 arrivés → carte .tbm.rdy (cadre vert, bouton « ✓ Prêts · ▶ Lancer »).
   **Arbre qui défile** : bouton « ⏸ Pause / ▶ Défiler » (#tbpz, tbPause, TBA.off, localStorage pp_tbauto), visible seulement quand ça défile.
   **Cloud** : coupure du 6/12 à 15h13 = réponse de renouvellement perdue puis vieille clé renvoyée trop tard (« refresh_token_already_used / Possible abuse attempt » → session révoquée). sbToken : jusqu'à 4 essais immédiats (4-6 s chacun) avec la MÊME clé (le cloud l'accepte 10 s) ; pas de rechargement de page (controllerchange) pendant un renouvellement (sbRef).
+- n°766 (6/12, « fais les deux et publie ») : **Planning plus lisible** : match en cours = cadre vert épais + pastille « ● EN COURS · N min » qui clignote (plLv, .lvb) ;
+  match prêt (4 joueurs arrivés, plRd) = cadre orange, bouton « ✓ Prêts · ▶ Lancer » (.rdy2) ; matchs finis grisés, score du vainqueur en case marine chiffre jaune.
+  **« 👀 Les perdants · qui joue qui »** (option -9 dans le menu « 🏅 Matchs de classement ▾ », PERD, perdPage) : tous les matchs de classement sur une page,
+  sections En cours / À lancer maintenant (points d'arrivée, prêts en premier, puis ordre du planning) / Bientôt / Terminés ; 🏆 = saisie du score (cupOpen), Lancer = launchPick. Les mini-tableaux restent.
