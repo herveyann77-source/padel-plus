@@ -37,6 +37,7 @@ Réponses : en français, courtes, un geste à la fois, comme « à un enfant de
 3b. **OBLIGATOIRE avant chaque publication (demande de Yann, 4/12 : « j'en ai marre des bugs »)** : `python3 banc-essai/gestes.py "" 1` (≈5 min, 88 tournois,
    ~1 100 gestes de juge-arbitre : classement changé avant/après tirage, échanges, tirage annulé/refait, match lancé, tout joué) → doit finir par « PROBLÈMES 0 ».
    Si la modif touche poules/tableau/classement : aussi `python3 banc-essai/run.py file:///home/claude/padel-plus/index.html 250`.
+   **3c. Banc « écran » (n°775)** : `python3 banc-essai/ecran.py` (≈3 min, serveur local sur le port 8765) → doit finir par « ÉCRAN PROBLÈMES 0 ». Un robot ouvre chaque page (tournoi + pages générales, 2 formules) et touche chaque bouton : erreur JavaScript, page qui ne répond plus, élément qui couvre tout l'écran. Il retrouve la panne de la liste des joueurs (n°772 : 110 problèmes).
    Toute nouveauté qui touche les données (tableau, poules, convocations, planning…) = ajouter son geste et sa vérification dans gestes.js (__verif).
 4. Montrer la capture à Yann, attendre son accord, commit + push sur main.
 5. Vérifier le ✓ vert de « pages build and deployment », puis que le site en ligne affiche le bon numéro.
