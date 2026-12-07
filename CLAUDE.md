@@ -277,3 +277,14 @@ Réponses : en français, courtes, un geste à la fois, comme « à un enfant de
   **Matchs de classement** : plus d'onglets (Demi-finale, Finale, Match pour la Xe place) → toujours « Tout le tableau » (rView : chips seulement si B.base==1). Le tableau principal garde ses onglets.
   **Alerte « équipes en retard »** (lateList) : n'affiche plus une équipe forfait (t.ff) ni une équipe qui a perdu un match par WO.
   À FAIRE (accord de Yann) : vérifier le classement des perdants des premiers tours (tableau à vagues : places qui sautent, ex. 5 ex æquo 19e puis 20e) ; refaire l'ARBRE COMPLET (fenêtre « Voir l'arbre complet ») beaucoup plus joli et classe (image d'abord).
+
+## Ajouts du 7/12 (n°768-769) — après la perte de résultats du 6/12
+- n°768 : **cause de la perte du 6/12** = plusieurs fenêtres/onglets Padel+ ouverts en même temps sur l'iPad (même localStorage) : une vieille fenêtre réécrivait ses vieilles données et les renouvellements de connexion en parallèle ont fait couper la session cloud (19h27) → reconnexion → faux conflit → plus rien n'est parti au cloud.
+  Corrigé : **une seule fenêtre active** (clé localStorage pp_live ; la dernière ouverte travaille, les autres passent en pause plein écran « ▶ Travailler ici » = rechargement ; PPSLEEP bloque lsSet, save, sbPush, sbToken, sbKeep, sbCheck, bkSave) ;
+  reconnexion : si le cloud a été écrit en dernier par cet appareil (dev == DEVID) → pas de conflit ; en conflit : sbConfSafe (toutes les 10 min) → si le cloud vient de cet appareil le conflit se règle seul, sinon la version de l'iPad part dans padel_backup (« Conflit · version de cet iPad »).
+  **Supabase (accord de Yann)** : déclencheur `padel_sync_keep_old` sur padel_sync : avant chaque mise à jour, copie de l'ancienne version dans padel_backup (« Avant écrasement · autre fenêtre ou appareil » si le dev change, sinon « Serveur · copie automatique » au plus toutes les 15 min).
+  Copie gardée : padel_backup id 304 « Avant écrasement · cloud de 19h25 (6/12) » (P500 Messieurs 6/12, 18 matchs).
+- n°769 (accord de Yann) : match gagné en 2 sets → plus de case du 3e set (vis=[0,1] si off3 : tableau, poules, Vue TV) ;
+  **« Tout le tableau » = le seul affichage du tableau principal**, du 1er tour à la finale (r0=0, NC=R), s'ouvre sur le tour en cours (data-fu, défilement), arbre en cases égales (.tbsl, traits en CSS, style v769/v769b ; l'ancien svg tbLines est masqué) ; tableau à vagues : cases vides des entrants ignorées (traits droits) ;
+  une case par set (.tbm-ss/.tbm-s1, set gagné en marine) ; pas de case vide pour le vainqueur d'un WO ; onglets Tour 1… Finale et « Voir l'arbre complet » (Actions) RETIRÉS.
+  À FAIRE (maquette maquette-classement envoyée, à valider) : matchs de classement sur une page, un bloc par tour éliminé (« Perdants du Tour 1 · 21e à 24e »…), pastilles en haut, blocs à venir fermés.
