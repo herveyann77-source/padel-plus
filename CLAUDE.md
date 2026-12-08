@@ -295,3 +295,9 @@ Réponses : en français, courtes, un geste à la fois, comme « à un enfant de
   Vue TV : question de règlement SUPPRIMÉE (trop petit, personne ne lit) ; changement de page = écran bleu nuit + logo PADEL+ 0,45 s (tvflash) à la place du verre qui traverse ;
   classement avec forfait : les autres équipes se resserrent (1 + nombre d'équipes devant) → corrige « une autre équipe aussi dernière » (15 équipes, forfait dans un bloc de 3).
   EN ATTENTE de Yann : fond des colonnes du tableau (un tour sur deux, recommandé, ou de plus en plus foncé) — dessins arbre-teinte / arbre-paires envoyés ; traits bleu/vert des paires remplacés par l'étiquette « rejoue contre ».
+
+## Ajouts du 8/12 (n°778-779) — sauvegarde renforcée
+- n°778 : icône A (logo27-*) : PADEL+ plus grand, traits de vitesse et trait du bas plus épais (dessinée en HTML/Unbounded, /home/claude/fnt/ic.html).
+- n°779 : « Récupérer » et « Écraser le cloud » (et « Garder la version de cet iPad » du cadre rouge, ppKeep) ouvrent ppCmp : comparaison iPad / cloud (tournois, résultats, joueurs), rouge = remplacé, alerte si on efface le côté le plus riche, bouton « Ne rien faire ».
+  Supabase : fonction padel_copie_nuit + cron « padel-copie-nuit » (4h Paris) : « Copie de la nuit · version N », gardée 31 j (bkPrune les garde aussi).
+  GitHub Actions `.github/workflows/reveil-cloud.yml` : touche le cloud tous les 3 jours (pause Supabase gratuite après 7 j). Copie dans Fichiers : existait déjà (rappel hebdo sur l'accueil, bkFile).
