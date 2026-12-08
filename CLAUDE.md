@@ -303,3 +303,4 @@ Réponses : en français, courtes, un geste à la fois, comme « à un enfant de
   GitHub Actions `.github/workflows/reveil-cloud.yml` : touche le cloud tous les 3 jours (pause Supabase gratuite après 7 j). Copie dans Fichiers : existait déjà (rappel hebdo sur l'accueil, bkFile).
 - n°780 : ménage CSS étape 3 (/home/claude/dedup.py : déclarations écrasées par une règle plus loin, même sélecteur) : 114 retirées, photos avant/après identiques.
 - ⚠ RÈGLE (8/12) : NE JAMAIS toucher aux tournois de Yann ni lui proposer de clôturer ses tournois non clôturés (ex. P500 du 15/11, 6/12) : il a ses raisons.
+- n°781 : classement final, tableau à vagues/tableau direct : perdants sans match de classement (case vide en face) = base du bloc + équipes allées plus loin (avant : « Éliminé au 1er tour », 5 ex æquo puis places qui sautent) ; quand tout est joué, places resserrées (1 + équipes devant). Banc gestes.js : vérification « pas de place qui saute ».

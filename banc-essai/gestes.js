@@ -39,6 +39,8 @@ window.__verif = function () {
     const R = ranking(STG, BK), seen = {};
     R.forEach(r => { seen[r.t] = (seen[r.t] || 0) + 1; if (r.p == null || r.p < 1 || r.p > nT) P.push("classement final : place « " + r.p + " »") });
     S.teams.forEach((_, t) => { if (seen[t] != 1) P.push("classement final : équipe " + (t + 1) + " présente " + (seen[t] || 0) + " fois") });
+    // n°781 : pas de place qui saute (5 ex æquo 19e puis 20e) : place = 1 + nombre d'équipes devant
+    R.forEach(r => { const d = R.filter(x => x.p < r.p).length; if (r.p != d + 1) P.push("classement final : place " + r.p + " alors que " + d + " équipes sont devant") });
   }
   // 7. Tous les onglets s'affichent sans plantage
   ["Équipes", "Tableau", "Planning", "Classement", "Communication", "Vue TV"].forEach(v => { try { go(v); render() } catch (e) { P.push("onglet " + v + " plante : " + e.message) } });
