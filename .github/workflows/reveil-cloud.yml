@@ -1,0 +1,16 @@
+# Padel+ n°779 : réveil du cloud (Supabase gratuit se met en pause après 7 jours sans visite).
+# Tous les 3 jours, GitHub touche le cloud (gratuit). La clé ci-dessous est la clé PUBLIQUE déjà dans index.html.
+name: Réveil du cloud Padel+
+on:
+  schedule:
+    - cron: "17 5 */3 * *"
+  workflow_dispatch:
+jobs:
+  reveil:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Toucher le cloud
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" "https://nikfwvmrrytshvlrgqae.supabase.co/rest/v1/padel_sync?select=rev&limit=1" -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5pa2Z3dm1ycnl0c2h2bHJncWFlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwNDI2ODcsImV4cCI6MjEwODYxODY4N30.sQ2qASKb48vh2T81abhTV5Abaz0z4pGLldvl4X7eJiQ" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5pa2Z3dm1ycnl0c2h2bHJncWFlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwNDI2ODcsImV4cCI6MjEwODYxODY4N30.sQ2qASKb48vh2T81abhTV5Abaz0z4pGLldvl4X7eJiQ")
+          echo "Réponse du cloud : $code"
+          test "$code" = "200"
