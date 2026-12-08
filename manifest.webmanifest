@@ -12,17 +12,17 @@
   "lang": "fr",
   "icons": [
     {
-      "src": "logo26-192.png",
+      "src": "logo27-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "logo26-512.png",
+      "src": "logo27-512.png",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "logo26-maskable.png",
+      "src": "logo27-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
