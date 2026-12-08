@@ -301,3 +301,5 @@ Réponses : en français, courtes, un geste à la fois, comme « à un enfant de
 - n°779 : « Récupérer » et « Écraser le cloud » (et « Garder la version de cet iPad » du cadre rouge, ppKeep) ouvrent ppCmp : comparaison iPad / cloud (tournois, résultats, joueurs), rouge = remplacé, alerte si on efface le côté le plus riche, bouton « Ne rien faire ».
   Supabase : fonction padel_copie_nuit + cron « padel-copie-nuit » (4h Paris) : « Copie de la nuit · version N », gardée 31 j (bkPrune les garde aussi).
   GitHub Actions `.github/workflows/reveil-cloud.yml` : touche le cloud tous les 3 jours (pause Supabase gratuite après 7 j). Copie dans Fichiers : existait déjà (rappel hebdo sur l'accueil, bkFile).
+- n°780 : ménage CSS étape 3 (/home/claude/dedup.py : déclarations écrasées par une règle plus loin, même sélecteur) : 114 retirées, photos avant/après identiques.
+- ⚠ RÈGLE (8/12) : NE JAMAIS toucher aux tournois de Yann ni lui proposer de clôturer ses tournois non clôturés (ex. P500 du 15/11, 6/12) : il a ses raisons.
