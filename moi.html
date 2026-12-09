@@ -261,12 +261,12 @@ const avH=(cls)=>{const ini=((ME.prenom||"?")[0]+(ME.nom||"?")[0]).toUpperCase()
 function vEntree(msg){document.getElementById("app").innerHTML=`<div class="x-e"><div class="x-hero"></div><div class="x-ein">
 <img class="x-lg" src="img/logo-padelplus-nuit.png" alt="PADEL+">
 <div class="x-h1">Ton tournoi,<br><em>dans ta poche.</em></div>
-<div class="x-sub">Ta licence et ton code à 4 chiffres.<br>La 1re fois, tu choisis ton code.</div>
+<div class="x-sub">${(()=>{const p=new URLSearchParams(location.search).get("p");return p?"Salut "+esc(p.slice(0,30))+" 👋 ":""})()}Ta licence et ton code à 4 chiffres.<br>La 1re fois, tu choisis ton code.</div>
 <label class="f"><small>N° DE LICENCE</small><input id="lic" autocomplete="username" autocapitalize="characters" placeholder="1234567 A" value="${esc((LS("pp_moi")||{}).lic||"")}"></label>
 <div class="pinw"><div class="pinl">CODE À 4 CHIFFRES</div><div class="pin" id="pin">${[0,1,2,3].map(()=>"<span></span>").join("")}</div><input id="pinin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" aria-label="Code à 4 chiffres"></div>
 <div class="err" id="err">${esc(msg||"")}</div>
 <button class="x-go" id="go">Entrer<span>›</span></button>
-<div class="x-nt">🔒 Ton code reste secret : même le juge-arbitre ne peut pas le voir.</div></div></div>`;
+<div class="x-nt">Ta licence ? Dans l’appli <b>Ten’Up</b> › Ma licence.<br>🔒 Ton code reste secret : même le juge-arbitre ne peut pas le voir.</div></div></div>`;
 const pi=$("#pinin"),draw=()=>{[...document.querySelectorAll("#pin span")].forEach((s,i)=>{s.innerHTML=i<pin.length?"<i></i>":"";s.classList.toggle("on",i==pin.length)})};pin="";draw();
 pi.addEventListener("input",()=>{pin=pi.value.replace(/\D/g,"").slice(0,4);pi.value=pin;draw();if(pin.length==4)go()});
 $("#go").onclick=go}
