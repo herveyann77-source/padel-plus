@@ -86,9 +86,9 @@ async function send(){const sc=SC.filter(q=>q[0]!==""&&q[1]!=="").map(q=>[+q[0],
 try{const r=await fetch(API+"padel_score",{method:"POST",headers:{...H,"Prefer":"return=minimal"},body:JSON.stringify({owner:own,court,k:ck,pk:D.pk,team:team==null?0:team,sc})});if(!r.ok)throw new Error("Erreur "+r.status);
 try{localStorage.setItem(sentK(D.pk),JSON.stringify(sc))}catch(e){}thanks(false,sc)}catch(e){b.disabled=false;b.textContent="✅ Réessayer";m.insertAdjacentHTML("beforeend",'<p class="err">Le score n’est pas parti ('+esc(e.message)+'). Vérifie ta connexion et réessaie, ou donne-le au juge-arbitre.</p>')}}
 function thanks(again,sc){if(BASE&&BASE.pl&&BASE.pl.length>1&&!again)return backList('<div class="okm">✅ Score envoyé. Le juge-arbitre le reçoit tout de suite.</div>');m.innerHTML='<div class="big">✅</div><h1>'+(again?"Score déjà envoyé":"Merci, score envoyé !")+'</h1><p>Le juge-arbitre le reçoit tout de suite. En cas d’erreur, il le corrige.</p><button class="b ln" onclick="try{localStorage.removeItem(sentK(D.pk))}catch(e){};pick()">✏️ Corriger notre envoi</button>'}
-/* n°682 : un joueur par ligne, NOM et prénom côte à côte ; trop long : prénom en initiale, puis texte un peu plus petit */
+/* n°682 : un joueur par ligne, NOM et prénom côte à côte ; trop long : texte plus petit, NOM et prénom toujours en entier (n°786) */
 const pn=L=>(L||[]).map(n=>'<span class="pn">'+esc(n)+'</span>').join("");
-function pfit(){document.querySelectorAll(".pn").forEach(e=>{if(e.scrollWidth<=e.clientWidth+1)return;const w=e.textContent.split(" "),k=w.findIndex(x=>x&&x!==x.toUpperCase());if(k>0)e.textContent=w.slice(0,k).join(" ")+" "+w.slice(k).map(x=>x.charAt(0).toUpperCase()+".").join(" ");let f=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth>e.clientWidth+1&&f>10&&n++<12){f-=.5;e.style.fontSize=f+"px"}})}
+function pfit(){document.querySelectorAll(".pn").forEach(e=>{if(e.scrollWidth<=e.clientWidth+1)return;let f=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth>e.clientWidth+1&&f>8&&n++<30){f-=.5;e.style.fontSize=f+"px"}})}
 new MutationObserver(()=>setTimeout(pfit,0)).observe(document.getElementById("m"),{childList:true});
 load();
 </script></body></html>

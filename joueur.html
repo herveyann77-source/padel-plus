@@ -312,7 +312,7 @@ let h="";if(tab=="tab")h=vTableau(w);else if(tab=="pistes")h=vPistes(w);else h=(
 m.innerHTML=h+(last?`<div class="upd">Mis à jour à ${new Date(last).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})} · se met à jour tout seul</div>`:"")}
 load(true);setInterval(()=>{if(document.visibilityState=="visible")load()},20000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")load(true)});setInterval(()=>{if(document.visibilityState=="visible"&&D&&!document.activeElement.matches("input"))draw()},60000);
 
-/* n°682 : nom trop long : prénom en initiale (« GOURDON-MARTINEZ A. ») au lieu d’être coupé */
-function jFit(){try{document.querySelectorAll(".pnm .nm,.m .tm .nm,.tpn.two .tpp,.ppl").forEach(e=>{if(e.scrollWidth<=e.clientWidth+1||e.dataset.ini)return;e.dataset.ini=1;e.querySelectorAll("b").forEach(b=>{const t=b.nextSibling;if(!t||t.nodeType!==3)return;const m=/^(\s+)([A-ZÀ-Ýa-zà-ÿ])[^\s\/]*(.*)$/.exec(t.textContent);if(m)t.textContent=m[1]+m[2].toUpperCase()+"."+m[3]});let f=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth>e.clientWidth+1&&f>11&&n++<12){f-=.5;e.style.fontSize=f+"px"}})}catch(e){}}
+/* n°786 : nom trop long : NOM et prénom toujours en entier, le texte rapetisse (plus d’initiale) */
+function jFit(){try{document.querySelectorAll(".pnm .nm,.m .tm .nm,.tpn.two .tpp,.ppl").forEach(e=>{if(e.scrollWidth<=e.clientWidth+1||e.dataset.ini)return;e.dataset.ini=1;let f=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth>e.clientWidth+1&&f>8&&n++<30){f-=.5;e.style.fontSize=f+"px"}})}catch(e){}}
 new MutationObserver(()=>{clearTimeout(window.__jf);window.__jf=setTimeout(jFit,30)}).observe(document.documentElement,{childList:true,subtree:true});
 </script></body></html>

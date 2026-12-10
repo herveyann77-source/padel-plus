@@ -66,7 +66,7 @@ Réponses : en français, courtes, un geste à la fois, comme « à un enfant de
   Match terminé (n°680) : plus de balle ni de flèche ↺ dans l'en-tête ; toucher le titre = fenêtre avec « Reset du match ».
 - Page « Envoyer le score » (score.html, n°684) : le joueur touche son équipe, puis « Qui a gagné ? » (coupe), puis un score
   tout fait (9-0 … 9-8 ; 6-0 … 7-6 ; 4-0 … 5-4), comme dans Padel+. Matchs en plusieurs sets : clavier par set (inchangé).
-- Noms trop longs (fiches équipes, page joueur, score) : prénom en initiale (« GOURDON-MARTINEZ A. »), jamais sous le nom.
+- Noms trop longs (fiches équipes, page joueur, score) — n°786, 10/12, demande ferme de Yann : NOM et prénom TOUJOURS écrits en entier, jamais d’initiale ni de « … ». Le classement s’efface, le texte rapetisse (11 px mini), puis seulement si ça ne tient vraiment pas, le prénom continue à la ligne (seule exception à la règle 6).
 - Mail de convocation : grand bloc bleu marine avec l'heure en très grand, récap (tournoi, lieu + adresse, formule, matchs),
   bouton vert « ✅ Je confirme mon inscription » → joueur.html?c=1 : le joueur touche son nom, la confirmation part seule,
   puis il voit « Comment venir » (Itinéraire, Google Maps, Waze), agenda, équipe, poule avec astérisque (poules indicatives),
