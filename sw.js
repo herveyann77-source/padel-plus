@@ -1,6 +1,6 @@
-/* Padel+ — service worker n°787
+/* Padel+ — service worker n°788
    Réseau d'abord (toujours la dernière version), copie de secours pour marcher sans réseau. */
-const CACHE = "padelplus-787";
+const CACHE = "padelplus-788";
 const CORE = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", e => {
