@@ -128,7 +128,7 @@ Réponses : en français, courtes, un geste à la fois, comme « à un enfant de
   (Yann choisit la piste en lançant) → « Rends-toi sur la piste 3. » ; il peut remettre Non. Rappel la veille à 18h avec l'heure de CONVOCATION (jamais l'heure d'un match).
   Le joueur active dans Padel+ Joueur › Moi › « 🔔 Me prévenir » (iPhone : ajouter d'abord à l'écran d'accueil).
   Supabase : padel_push, padel_push_cfg (privée), padel_push_sub, fonction padel-push, cron 'padel-veille'.
-- RÈGLE : JAMAIS l'heure d'un match visible avant le jour du tournoi (n°685 : liveData n'envoie pas « h » avant, pages joueurs l'effacent).
+- ⛔ RÈGLE ABSOLUE (n°787, 11/12, Yann très en colère) : AUCUNE heure de match côté joueurs, JAMAIS (ni avant ni le jour J) : seulement l'heure de CONVOCATION. liveData envoie h:"" + o (ordre du planning, jamais affiché) ; joueur.html, moi.html, live.html effacent toujours x.h. Jour J dans « Mon tournoi » : « AUJOURD'HUI · TA CONVOCATION / Convocation 18h00 » (plus de « Ton prochain match »), sauf match lancé (C'est à toi · Piste N). Sous la poule : « ⚠️ La poule peut être modifiée à tout moment par le juge-arbitre. » (même phrase dans le mail).
 - En attente de lui : bouton magique Moja (réponse du comité), inscriptions en ligne, appli App Store.
 
 ## Ajouts du 23-24/11 (n°702-703)

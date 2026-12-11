@@ -272,7 +272,7 @@ pi.addEventListener("input",()=>{pin=pi.value.replace(/\D/g,"").slice(0,4);pi.va
 $("#go").onclick=go}
 /* données du tournoi (direct) : ma ligne, mon match, ma poule */
 let LV={},lvT=null;
-async function liveGet(id){try{const r=await fetch(API+"rpc/padel_live_get",{method:"POST",headers:H,body:JSON.stringify({pid:id})});if(!r.ok)return null;const D=await r.json();if(!D||!D.T)return null;if(D.d&&D.d>todayS())(D.M||[]).forEach(x=>{x.h=""});return D}catch(e){return null}}
+async function liveGet(id){try{const r=await fetch(API+"rpc/padel_live_get",{method:"POST",headers:H,body:JSON.stringify({pid:id})});if(!r.ok)return null;const D=await r.json();if(!D||!D.T)return null;(D.M||[]).forEach(x=>{x.h=""});/* n°787 */return D}catch(e){return null}}
 const myT=D=>D?D.T.findIndex(T=>!T[2]&&(T[7]==ME.uid||T[8]==ME.uid)):-1;
 const pn=(D,t)=>{const T=D&&D.T[t];return T?[T[0],T[1]].filter(p=>p&&p[0]).map(p=>esc(p[0])+(p[1]?" "+esc(p[1]):"")).join(" · "):"à déterminer"};
 const pnom=(D,t)=>{const T=D&&D.T[t];return T?[T[0],T[1]].filter(p=>p&&p[0]).map(p=>esc(p[0])).join(" · "):""};
