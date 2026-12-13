@@ -1,6 +1,6 @@
-/* Padel+ — service worker n°800
+/* Padel+ — service worker n°801
    Réseau d'abord (toujours la dernière version), copie de secours pour marcher sans réseau. */
-const CACHE = "padelplus-800";
+const CACHE = "padelplus-801";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./lib/html2canvas.min.js", "./lib/jspdf.umd.min.js"];
 
 self.addEventListener("install", e => {
