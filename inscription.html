@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Padel+ Inscription en ligne (essai)</title>
+<style>
+:root{--ink:#0b1030;--mu:#5d6679;--ln:#e2e6ee;--bg:#f4f6fa;--ac:#14c8b4;--acd:#06231f;--ok:#e3f7f3;--er:#c62f3d;--erb:#fdecee;--wa:#9a6300;--wab:#fff4dc}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+.top{background:#fff;border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:5}
+.top .in{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.top img{height:22px;display:block}
+.sw{display:flex;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:3px}
+.sw button{border:0;background:none;padding:6px 12px;border-radius:7px;font-weight:600;font-size:14px;color:var(--mu);cursor:pointer}
+.sw button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(11,16,48,.12)}
+.essai{max-width:760px;margin:0 auto;padding:8px 16px 0;font-size:13px;color:var(--wa)}
+main{max-width:520px;margin:0 auto;padding:14px 16px 60px}
+main.wide{max-width:760px}
+.tt b{display:block;font-size:21px;font-weight:700;letter-spacing:-.01em}
+.tt small{color:var(--mu)}
+.stp{display:flex;gap:4px;margin:12px 0 4px}.stp i{flex:1;height:4px;border-radius:2px;background:#d6dbe5}.stp i.on{background:var(--ac)}
+h2{font-size:19px;margin:16px 0 4px;letter-spacing:-.01em}
+h3{font-size:16px;margin:18px 0 6px}
+.mu{color:var(--mu);font-size:14px;margin:0 0 10px}
+.drop{display:block;border:2px dashed #b9c2d4;border-radius:14px;background:#fff;padding:20px 16px;text-align:center;cursor:pointer}
+.drop b{display:block;margin-top:6px}.drop small{color:var(--mu)}
+.drop input{display:none}
+.btn{display:block;width:100%;text-align:center;border-radius:10px;padding:13px;font-weight:600;margin-top:10px;border:0;cursor:pointer;text-decoration:none}
+.ac{background:var(--ac);color:var(--acd)}.ou{border:1.5px solid var(--ln);background:#fff}.dis{background:#d6dbe5;color:#fff;cursor:default}
+.lk{background:none;border:0;color:var(--mu);text-decoration:underline;padding:6px 0;cursor:pointer;font-size:14px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin-top:10px}
+.r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #eef1f5;font-size:14px}
+.r:first-child{border-top:0}.r>span{color:var(--mu)}.r>b{text-align:right}
+.r input,.r select{border:1px solid var(--ln);border-radius:8px;padding:5px 8px;text-align:right;max-width:58%;background:#fbfcfe}
+.ck{color:#0f9f8f;font-weight:700;margin-left:4px}
+.msg{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:11px 12px;margin-top:10px;font-size:14px}
+.msg i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;flex:none;font-size:13px}
+.msg.ok{background:var(--ok)}.msg.ok i{background:var(--ac);color:var(--acd)}
+.msg.er{background:var(--erb);color:#6d1520}.msg.er i{background:var(--er);color:#fff}
+.msg.wa{background:var(--wab);color:#5c3b00}.msg.wa i{background:#e5a100;color:#fff}
+.f{display:block;background:#fff;border:1.5px solid var(--ln);border-radius:10px;padding:8px 12px;margin-top:8px}
+.f small{display:block;color:var(--mu);font-size:12px}.f input{border:0;outline:0;width:100%;padding:2px 0;font-size:16px;background:none}
+.cb{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:10px}.cb input{margin-top:3px;width:18px;height:18px;flex:none}
+.bar{height:6px;background:#e6eaf1;border-radius:3px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.pl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #eef1f5}.pl:first-child{border-top:0}
+.pl small{display:block;color:var(--mu)}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.tg{background:var(--ok);color:#0b5f55}.tn{background:#eef1f6;color:var(--mu)}.tts{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.eq{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}
+.eq .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:13px;color:var(--mu)}
+.eq b{display:block;font-weight:600}
+.pool{background:#fff;border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+.pool .ph{padding:8px 12px;font-weight:700;color:#fff;font-size:14px}
+.pool .pe{padding:7px 12px;border-top:1px solid #eef1f5;font-size:14px}
+.pool .pe small{color:var(--mu)}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.set label{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:7px 10px;font-size:12px;color:var(--mu)}
+.set select,.set input{display:block;width:100%;border:0;background:none;font-size:15px;color:var(--ink);padding:2px 0;outline:0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1;min-width:150px}
+.done{text-align:center;padding:24px 8px}.done .big{width:56px;height:56px;border-radius:50%;background:var(--ac);color:var(--acd);display:grid;place-items:center;margin:0 auto 10px;font-size:26px;font-weight:700}
+.wl{opacity:.75}
+@media (max-width:420px){.sw button{padding:6px 9px;font-size:13px}}
+.lrow{display:flex;gap:8px;align-items:stretch}.lrow .f{flex:1}.go{width:auto;padding:0 20px;margin-top:8px}
+.sel{border:0;background:none;width:100%;font-size:16px;padding:2px 0;outline:0}
+.pick{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--ln);border-radius:10px;padding:9px 12px;margin-top:6px;cursor:pointer}
+.pick small{display:block;color:var(--mu)}.pick.neuf{border-style:dashed;color:var(--ink);font-weight:600;text-align:center}
+.places{margin-top:10px;font-size:14px;color:var(--mu)}.places b{color:var(--ink);font-size:16px}
+.r.tot b{font-size:18px}.clt-av{margin-top:14px;background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px}.clt-av b{display:block;font-size:18px;line-height:1.25}.clt-av span{display:block;font-size:14px;color:#cfd5e6;margin-top:4px}#mnom,#pnom,#lic,#plic{text-transform:uppercase}.regles{font-size:14px}.regles ul{margin:6px 0 0;padding-left:18px}.regles li{margin:3px 0}
+.to{background:#fff1dc;color:#8a5200}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.kp div{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:8px 10px}.kp b{display:block;font-size:18px}.kp small{color:var(--mu);font-size:12px}
+.ft{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}.ft .lk{font-size:13px;padding:2px 0}
+</style></head><body>
+<div class="top"><div class="in"><img src="img/logo-padelplus-nuit.png" alt="Padel+"><div class="sw"><button id="bJ" class="on" onclick="setView('j')">Côté joueur</button><button id="bA" onclick="setView('a')">Juge-arbitre</button></div></div></div>
+<div class="essai">Version d’essai : rien n’est relié à ton Padel+, les données restent sur cet appareil.</div>
+<main id="m"></main>
+<script>
+/* ---------- données (essai : cet appareil seulement) ---------- */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const todayISO=()=>iso(new Date());
+const plusDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const finSaison=()=>{const d=new Date(),y=d.getMonth()>=8?d.getFullYear()+1:d.getFullYear();return y+"-08-31"};
+let TR=LS.get("ppi2_tr",null)||{cat:"P250",gen:"Mixte",date:plusDays(14),club:"Carré Padel",max:16,nts:4,p:3,prix:25,teams:[],annule:false};
+let DBJ=LS.get("ppi2_db",{});
+let ME=LS.get("ppi2_me","");
+const saveAll=()=>{LS.set("ppi2_tr",TR);LS.set("ppi2_db",DBJ);LS.set("ppi2_me",ME)};
+
+/* ---------- règles FFT (mêmes valeurs que Padel+) ---------- */
+const DEFLIM={P25H:30000,P25F:3000,P50H:10000,P50F:1000,P100H:5000,P100F:500,P250H:1000,P250F:100};
+const DEFASS=[[1,10,1000],[11,30,2000],[31,60,3000],[61,100,5000],[101,200,10000],[201,500,15000],[501,1000,25000],[1001,2000,35000],[2001,3000,45000],[3001,5000,55000],[5001,10000,70000],[10001,15000,90000],[15001,"","NC"]];
+const eqH=c=>{for(const [a,b,k] of DEFASS)if(c>=a&&(b===""||c<=b))return k==="NC"?NaN:c+k;return NaN};
+const num=c=>{const x=parseFloat(String(c||"").replace(/\s/g,""));return isNaN(x)?NaN:x};
+const ecl=p=>{const c=num(p.clt);return isNaN(c)?NaN:(p.sx=="F"&&TR.gen=="Messieurs"?eqH(c):c)};
+const val=x=>isNaN(x)?9999:x;
+const poids=t=>val(ecl(t.a))+val(ecl(t.b));
+const parPoids=()=>["P500","P1000","P2000","P3000"].includes(TR.cat);
+const fr=d=>{if(!d)return"";const [y,m,j]=d.split("-");return j+"/"+m+"/"+y};
+const frLong=d=>new Date(d+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtN=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+const eur=n=>(Math.round(n*100)/100).toLocaleString("fr-FR",{minimumFractionDigits:n%1?2:0})+" €";
+const nomC=p=>esc((p.nom||"").toUpperCase())+" "+esc(p.prenom||"");
+const cltTxt=p=>p.clt?"n°"+fmtN(p.clt):"non classé"+(p.sx=="F"?"e":"");
+const normLic=l=>String(l||"").toUpperCase().replace(/[^0-9A-Z]/g,"").replace(/^(\d+)([A-Z])$/,"$1 $2");
+const mailMasque=m=>{const [u,d]=String(m||"").split("@");return u?u[0]+"•••@"+(d||""):""};
+const telOk=t=>(t||"").replace(/\D/g,"").length>=10;
+const mailOk=m=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m||"");
+const majP=s=>s.trim().toLowerCase().replace(/(^|[\s\-'])([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase());
+
+/* ---------- contrôles d'un joueur pour ce tournoi ---------- */
+function erreurs(p,moi){
+  const E=[];const qui=moi?"Tu es":(nomC(p)+" est");
+  if(TR.teams.some(t=>t.st!="forfait"&&(t.a.lic==p.lic||t.b.lic==p.lic)))E.push(`${qui} déjà inscrit${p.sx=="F"?"e":""} à ce tournoi.`);
+  if(TR.gen=="Dames"&&p.sx=="H")E.push("Tournoi Dames : seules les joueuses peuvent s’inscrire.");
+  const c=num(p.clt);
+  if(!isNaN(c)&&p.sx){
+    if(TR.gen=="Messieurs"&&p.sx=="F"){const e=eqH(c),lim=DEFLIM[TR.cat+"H"];if(lim&&!isNaN(e)&&e<=lim)E.push(`Classement trop fort pour un ${TR.cat} : n°${fmtN(c)} chez les dames équivaut à n°${fmtN(e)} chez les messieurs, et le top ${fmtN(lim)} est interdit.`)}
+    else{const lim=(TR.gen=="Mixte"&&TR.cat=="P250")?0:DEFLIM[TR.cat+(p.sx=="F"?"F":"H")];
+      if(lim&&c<=lim)E.push(`Classement trop fort pour un ${TR.cat} : n°${fmtN(c)}, le top ${fmtN(lim)} ${p.sx=="F"?"dames":"messieurs"} est interdit.`)}
+  }
+  return E;
+}
+
+/* ---------- calcul du tableau (même règle que Padel+) ---------- */
+function classer(){
+  const act=TR.teams.filter(t=>t.st!="forfait");
+  const pp=parPoids();
+  const ret=(pp?act.slice().sort((x,y)=>poids(x)-poids(y)||x.at-y.at):act.slice().sort((x,y)=>x.at-y.at)).slice(0,TR.max);
+  const att=act.filter(t=>!ret.includes(t)).sort((x,y)=>pp?poids(x)-poids(y)||x.at-y.at:x.at-y.at);
+  const ord=ret.slice().sort((x,y)=>poids(x)-poids(y)||x.at-y.at);
+  const ts=ord.slice(0,Math.min(TR.nts,ord.length)),reste=ord.slice(ts.length);
+  const P=[...Array(Math.max(1,TR.p))].map(()=>[]);
+  reste.forEach((t,k)=>{const r=Math.floor(k/P.length);let c=k%P.length;if(r%2)c=P.length-1-c;P[c].push(t)});
+  return{ret,att,ord,ts,P,pp,forf:TR.teams.filter(t=>t.st=="forfait")};
+}
+const placeLibre=()=>classer().ret.length<TR.max;
+
+/* ---------- état de l'inscription ---------- */
+let V="j",ST;
+function reset(){ST={step:1,lic:"",moi:null,nouveau:null,code:"",codeOk:false,q:"",part:null,np:null,regles:false,rgpd:false,acc:false,done:null,msg:""}}
+reset();
+function setView(v){V=v;document.getElementById("bJ").classList.toggle("on",v=="j");document.getElementById("bA").classList.toggle("on",v=="a");render();scrollTo(0,0)}
+function val$(id){const e=document.getElementById(id);return e?e.value.trim():""}
+
+function chercherMoi(){
+  const l=normLic(val$("lic"));ST.lic=l;ST.msg="";
+  if(!/^\d{5,9} [A-Z]$/.test(l)){ST.msg="Tape ton numéro de licence complet, avec la lettre à la fin (exemple : 5923255 V).";render();return}
+  if(DBJ[l]){ST.moi={...DBJ[l],lic:l};ST.nouveau=null;ST.codeOk=true}
+  else{ST.moi=null;ST.nouveau={lic:l,nom:"",prenom:"",sx:"",an:"",clt:"",tel:"",email:""}}
+  render();
+}
+function verifCode(){if(val$("code")=="1234"){ST.codeOk=true;ST.msg="";ME=ST.moi.lic;saveAll()}else ST.msg="Code incorrect.";render()}
+function lireForm(pre){
+  const g=k=>val$(pre+k);
+  return{nom:g("nom").toUpperCase(),prenom:majP(g("prenom")),sx:g("sx"),an:g("an"),clt:g("clt").replace(/\D/g,""),tel:g("tel"),email:g("email"),lic:pre=="p"?normLic(g("lic")):undefined};
+}
+function formOk(p,avecLic){
+  if(avecLic&&!/^\d{5,9} [A-Z]$/.test(p.lic))return"Le numéro de licence est incomplet (chiffres puis une lettre).";
+  if(!p.nom||!p.prenom)return"Il manque le NOM ou le prénom.";
+  if(!p.sx)return"Choisis homme ou femme.";
+  if(!telOk(p.tel))return"Le téléphone doit avoir 10 chiffres.";
+  if(!mailOk(p.email))return"L’email n’est pas valide.";
+  return"";
+}
+function validerMoi(){
+  if(ST.nouveau){const p={...lireForm("m"),lic:ST.nouveau.lic};const e=formOk(p);
+    if(e){ST.nouveau=p;ST.msg=e;render();return}
+    if(!ST.rgpd){ST.nouveau=p;ST.msg="Coche l’accord pour garder tes informations.";render();return}
+    ST.moi=p;ST.moi.neuf=true;ST.nouveau=null;ME=p.lic}
+  else{ST.moi.clt=val$("mclt").replace(/\D/g,"")}
+  const E=erreurs(ST.moi,true);if(E.length){ST.msg=E.join(" ");render();return}
+  ST.msg="";ST.step=2;render();scrollTo(0,0);
+}
+function chercherPart(v){ST.q=v;const el=document.getElementById("sug");if(el)el.innerHTML=suggestions()}
+function suggestions(){
+  const q=ST.q.trim().toLowerCase();if(q.length<2)return"";
+  const L=Object.entries(DBJ).filter(([l,p])=>l!=ST.moi.lic&&((p.nom+" "+p.prenom).toLowerCase().includes(q)||l.replace(" ","").includes(q.replace(/\s/g,"").toUpperCase()))).slice(0,6);
+  return (L.map(([l,p])=>`<button class="pick" onclick="choisir('${l}')"><b>${nomC(p)}</b><small>licence ${esc(l)}, ${cltTxt(p)}</small></button>`).join("")||`<p class="mu" style="margin:8px 2px">Personne de connu à ce nom.</p>`)
+   +`<button class="pick neuf" onclick="nouveauPart()">Mon partenaire n’est jamais venu : l’ajouter</button>`;
+}
+function choisir(l){ST.part={...DBJ[l],lic:l};ST.np=null;ST.msg="";render()}
+function nouveauPart(){ST.np={nom:ST.q.toUpperCase(),prenom:"",lic:"",sx:"",clt:"",tel:"",email:""};ST.part=null;ST.msg="";render()}
+function validerPart(){
+  let p;
+  if(ST.np){p=lireForm("p");const e=formOk(p,true);if(e){ST.np=p;ST.msg=e;render();return}
+    if(DBJ[p.lic]){ST.np=null;ST.part={...DBJ[p.lic],lic:p.lic};ST.msg="Ce numéro de licence est déjà connu : c’est "+nomC(DBJ[p.lic])+".";render();return}
+    if(!ST.acc){ST.np=p;ST.msg="Coche l’accord de ton partenaire.";render();return}
+    p.neuf=true;ST.part=p;ST.np=null}
+  else{p=ST.part;p.clt=val$("pclt").replace(/\D/g,"")}
+  if(p.lic==ST.moi.lic){ST.msg="C’est toi : choisis ton partenaire.";render();return}
+  const E=erreurs(p,false);
+  if(TR.gen=="Mixte"&&p.sx==ST.moi.sx)E.push("Tournoi mixte : il faut un homme et une femme.");
+  if(TR.gen=="Messieurs"&&p.sx=="F"&&ST.moi.sx=="F")E.push("Tournoi Messieurs : au moins un homme dans l’équipe.");
+  if(E.length){ST.msg=E.join(" ");render();return}
+  ST.msg="";ST.step=3;render();scrollTo(0,0);
+}
+function enregistrer(p){const {neuf,...q}=p;DBJ[p.lic]={nom:q.nom,prenom:q.prenom,sx:q.sx,an:q.an||"",clt:q.clt||"",tel:q.tel,email:q.email,avoir:(DBJ[p.lic]&&DBJ[p.lic].avoir)||0,maj:todayISO()}}
+function payer(){
+  if(!ST.regles){ST.msg="Coche les règles d’inscription.";render();return}
+  finir(true);
+}
+function finir(paye){
+  enregistrer(ST.moi);enregistrer(ST.part);
+  const mk=p=>({nom:p.nom.toUpperCase(),prenom:p.prenom,lic:p.lic,sx:p.sx,clt:p.clt||"",tel:p.tel,email:p.email,src:"déclaré"});
+  const tot=TR.prix*2,av=Math.min(DBJ[ST.moi.lic].avoir||0,tot);
+  const t={a:mk(ST.moi),b:mk(ST.part),at:Date.now(),payeur:ST.moi.lic,st:paye?"payee":"attente",montant:paye?tot-av:0,avoirUtil:paye?av:0};
+  if(paye&&av)DBJ[ST.moi.lic].avoir-=av;
+  TR.teams.push(t);saveAll();
+  ST.done=t;ST.step=4;ST.msg="";render();scrollTo(0,0);
+}
+
+/* ---------- écrans joueur ---------- */
+const erreur=()=>ST.msg?`<div class="msg er"><i>!</i><div>${ST.msg}</div></div>`:"";
+const champ=(id,lab,v,typ,ph)=>`<label class="f"><small>${lab}</small><input id="${id}" value="${esc(v||"")}" ${typ||""} placeholder="${ph||""}"></label>`;
+const MOISF=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const moisCour=()=>{const d=new Date();return MOISF[d.getMonth()]+" "+d.getFullYear()};
+const avisClt=qui=>`<div class="clt-av"><b>${qui=="moi"?"Ton classement":"Son classement"} padel de ${moisCour()}</b><span>Le vrai, celui affiché sur Ten’Up ce mois-ci. Pas un classement approximatif : il est vérifié par le juge-arbitre avec la FFT.</span></div>`;
+const sexe=(id,v)=>`<label class="f"><small>Homme ou femme</small><select id="${id}" class="sel"><option value="">à choisir</option><option value="H"${v=="H"?" selected":""}>Homme</option><option value="F"${v=="F"?" selected":""}>Femme</option></select></label>`;
+function vueJoueur(){
+  const s=ST.step;
+  if(TR.annule)return `<div class="tt"><b>${esc(TR.cat)} ${esc(TR.gen)}</b><small>${esc(TR.club)}, ${frLong(TR.date)}</small></div><div class="msg er"><i>!</i><div>Ce tournoi est annulé. Les équipes inscrites sont remboursées.</div></div>`;
+  const R=classer(),libre=R.ret.length<TR.max;
+  const head=`<div class="tt"><b>${esc(TR.cat)} ${esc(TR.gen)}</b><small>${esc(TR.club)}, ${frLong(TR.date)}, ${eur(TR.prix)} par joueur</small></div>
+   ${s<4?`<div class="places">${libre?`<b>${TR.max-R.ret.length}</b> place${TR.max-R.ret.length>1?"s":""} libre${TR.max-R.ret.length>1?"s":""} sur ${TR.max}`:"Complet : inscription en liste d’attente"}</div><div class="stp"><i class="on"></i><i class="${s>=2?"on":""}"></i><i class="${s>=3?"on":""}"></i></div>`:""}`;
+  if(s==1){
+    let h=head+`<h2>Ta licence</h2><p class="mu">Ton numéro de licence FFT, avec la lettre.</p>
+     <div class="lrow">${champ("lic","Numéro de licence",ST.lic,'autocapitalize="characters" autocomplete="off" onkeydown="if(event.key==\'Enter\')chercherMoi()"',"5923255 V")}<button class="btn ac go" onclick="chercherMoi()">OK</button></div>`;
+    if(ST.moi&&!ST.codeOk)return h+`<div class="msg ok"><i>✓</i><div>Bonjour <b>${nomC(ST.moi)}</b>. Pour vérifier que c’est bien toi, un code vient d’être envoyé à ${esc(mailMasque(ST.moi.email))}.</div></div>
+      ${champ("code","Code reçu par email","",'inputmode="numeric" autocomplete="one-time-code"',"")}<p class="mu" style="margin-top:6px">Essai : le code est 1234. Sur ton téléphone, il ne sera demandé qu’une fois.</p>${erreur()}<button class="btn ac" onclick="verifCode()">Valider</button>`;
+    if(ST.moi&&ST.codeOk){const av=ST.moi.avoir||0;
+      return h+`<div class="msg ok"><i>✓</i><div>Tu es reconnu : <b>${nomC(ST.moi)}</b>, licence ${esc(ST.moi.lic)}.</div></div>
+      ${av?`<div class="msg ok"><i>€</i><div>Tu as un avoir de <b>${eur(av)}</b>. Il sera déduit au paiement.</div></div>`:""}
+      ${avisClt("moi")}${champ("mclt","Ton classement exact de "+moisCour(),ST.moi.clt,'inputmode="numeric"',"vide si non classé")}
+      <p class="mu" style="margin-top:6px">Rempli avec le dernier que tu as donné. Change-le s’il a bougé.</p>${erreur()}
+      <button class="btn ac" onclick="validerMoi()">Continuer</button><button class="lk" onclick="reset();render()">Ce n’est pas moi</button>`}
+    if(ST.nouveau){const n=ST.nouveau;
+      return h+`<div class="msg wa"><i>i</i><div>Première inscription : remplis tes informations une seule fois. La prochaine fois, ta licence suffira.</div></div>
+      ${champ("mnom","NOM",n.nom,'autocapitalize="characters"')}${champ("mprenom","Prénom",n.prenom,'autocapitalize="words"')}${sexe("msx",n.sx)}
+      ${avisClt("moi")}${champ("mclt","Ton classement exact de "+moisCour(),n.clt,'inputmode="numeric"',"vide si non classé")}
+      ${champ("mtel","Téléphone",n.tel,'type="tel" inputmode="tel" autocomplete="tel"')}${champ("memail","Email",n.email,'type="email" inputmode="email" autocomplete="email"')}
+      <input type="hidden" id="man" value="">
+      <label class="cb"><input type="checkbox" ${ST.rgpd?"checked":""} onchange="ST.rgpd=this.checked"><span>J’accepte que mes informations soient gardées pour mes prochains tournois Padel+. Je peux demander leur suppression à tout moment (RGPD).</span></label>
+      ${erreur()}<button class="btn ac" onclick="validerMoi()">Continuer</button>`}
+    return h+erreur();
+  }
+  if(s==2){
+    let h=head+`<div class="msg ok"><i>✓</i><div><b>${nomC(ST.moi)}</b>, ${cltTxt(ST.moi)}</div></div><h2>Ton partenaire</h2>`;
+    if(ST.part)return h+`<div class="card"><div class="pl"><div><b>${nomC(ST.part)}</b><small>licence ${esc(ST.part.lic)}</small></div><span class="tag tg">connu</span></div></div>
+      ${avisClt("lui")}${champ("pclt","Son classement exact de "+moisCour(),ST.part.clt,'inputmode="numeric"',"vide si non classé")}${erreur()}
+      <button class="btn ac" onclick="validerPart()">Continuer</button><button class="lk" onclick="ST.part=null;ST.msg='';render()">Changer de partenaire</button>`;
+    if(ST.np){const n=ST.np;
+      return h+`<p class="mu">Il n’est jamais venu : ses informations, une seule fois.</p>
+      ${champ("pnom","NOM",n.nom,'autocapitalize="characters"')}${champ("pprenom","Prénom",n.prenom,'autocapitalize="words"')}
+      ${champ("plic","Numéro de licence",n.lic,'autocapitalize="characters" autocomplete="off"',"exemple : 6123487 K")}${sexe("psx",n.sx)}
+      ${avisClt("lui")}${champ("pclt","Son classement exact de "+moisCour(),n.clt,'inputmode="numeric"',"vide si non classé")}
+      ${champ("ptel","Son téléphone",n.tel,'type="tel" inputmode="tel" autocomplete="off"')}${champ("pemail","Son email",n.email,'type="email" inputmode="email" autocomplete="off"')}
+      <input type="hidden" id="pan" value="">
+      <label class="cb"><input type="checkbox" ${ST.acc?"checked":""} onchange="ST.acc=this.checked"><span>Mon partenaire est d’accord pour être inscrit et pour que ses informations soient gardées (RGPD).</span></label>
+      ${erreur()}<button class="btn ac" onclick="validerPart()">Continuer</button><button class="lk" onclick="ST.np=null;ST.msg='';render()">Retour à la recherche</button>`}
+    return h+`<label class="f"><small>Son NOM ou son numéro de licence</small><input id="q" value="${esc(ST.q)}" autocomplete="off" oninput="chercherPart(this.value)" placeholder="exemple : DUBOIS"></label>
+      <div id="sug">${suggestions()}</div>${erreur()}<button class="lk" onclick="ST.step=1;render()">Retour</button>`;
+  }
+  if(s==3){
+    const t={a:ST.moi,b:ST.part},tot=TR.prix*2,av=Math.min((DBJ[ST.moi.lic]&&DBJ[ST.moi.lic].avoir)||ST.moi.avoir||0,tot);
+    const liste=!libre,pp=R.pp;
+    let h=head+`<h2>Ton équipe</h2><div class="card">
+      <div class="pl"><div><b>${nomC(ST.moi)}</b><small>${cltTxt(ST.moi)}, licence ${esc(ST.moi.lic)}</small></div></div>
+      <div class="pl"><div><b>${nomC(ST.part)}</b><small>${cltTxt(ST.part)}, licence ${esc(ST.part.lic)}</small></div></div>
+      <div class="r"><span>Poids de la paire</span><b>${fmtN(poids(t))}</b></div></div>`;
+    if(liste||pp)return h+`<div class="msg wa"><i>i</i><div>${pp?`En ${esc(TR.cat)}, les équipes sont retenues au poids de paire à la clôture des inscriptions. Tu ne paies rien maintenant : si ton équipe est retenue, tu recevras le lien de paiement par email.`:`Le tableau est complet. Ton équipe passe en liste d’attente et ne paie rien maintenant. Si une place se libère, tu recevras le lien de paiement par email.`}</div></div>
+      <button class="btn ac" onclick="finir(false)">${pp?"Enregistrer l’équipe":"M’inscrire en liste d’attente"}</button><button class="lk" onclick="ST.step=2;render()">Retour</button>`;
+    return h+`<h3>Paiement</h3><div class="card">
+      <div class="r"><span>Inscription, 2 joueurs × ${eur(TR.prix)}</span><b>${eur(tot)}</b></div>
+      ${av?`<div class="r"><span>Ton avoir</span><b>− ${eur(av)}</b></div>`:""}
+      <div class="r tot"><span>À payer</span><b>${eur(tot-av)}</b></div></div>
+      <p class="mu" style="margin-top:8px">Tu paies pour toute l’équipe, ensuite vous vous arrangez entre vous.</p>
+      <div class="card regles"><b>Règles d’inscription</b><ul>
+       <li>Pas de remboursement en cas de forfait : un avoir du même montant est donné au payeur, à utiliser dans un tournoi du ${esc(TR.club)}.</li>
+       <li>Avoir non utilisé au 31 août : il est remboursé.</li>
+       <li>Tournoi annulé par le club ou le juge-arbitre : remboursement complet.</li></ul></div>
+      <label class="cb"><input type="checkbox" ${ST.regles?"checked":""} onchange="ST.regles=this.checked"><span>J’ai lu et j’accepte les règles d’inscription.</span></label>
+      ${erreur()}<button class="btn ac" onclick="payer()">${tot-av>0?"Payer "+eur(tot-av):"Valider avec mon avoir"}</button>
+      <p class="mu" style="text-align:center;margin-top:6px">Essai : le paiement est simulé, aucune carte n’est demandée.</p>
+      <button class="lk" onclick="ST.step=2;render()">Retour</button>`;
+  }
+  const d=ST.done,ok=d.st=="payee";
+  return head+`<div class="done"><div class="big">✓</div><h2>${ok?"Inscription officielle":R.pp?"Équipe enregistrée":"Liste d’attente"}</h2><p class="mu">${nomC(d.a)} et ${nomC(d.b)}</p></div>
+    <div class="card"><p style="margin:0">${ok?`Paiement reçu : ${eur(d.montant)}${d.avoirUtil?` (avoir de ${eur(d.avoirUtil)} utilisé)`:""}. Un email de confirmation part aux deux joueurs. Le juge-arbitre vous enverra la convocation avec votre heure d’arrivée.`:R.pp?"Vous recevrez un email à la clôture des inscriptions : lien de paiement si l’équipe est retenue.":"Vous êtes prévenus par email si une place se libère, avec le lien de paiement."}</p></div>
+    <button class="btn ou" onclick="reset();render();scrollTo(0,0)">Inscrire une autre équipe</button>`;
+}
+
+/* ---------- écran juge-arbitre ---------- */
+const PCOL=["#3b6fd8","#d9822b","#2e9e6b","#8a5cd6","#c2456b","#1d9bb5","#7d8a2e","#b5651d"];
+const tagSrc=p=>p.src=="moja"?`<span class="tag tg">Moja</span>`:`<span class="tag tn">déclaré</span>`;
+const stTag=t=>t.st=="payee"?`<span class="tag tg">payé</span>`:t.st=="a_payer"?`<span class="tag to">place proposée, à payer</span>`:t.st=="forfait"?`<span class="tag tn">forfait</span>`:"";
+function lignes(t){return [t.a,t.b].map(p=>`<div class="pl"><div><b>${nomC(p)}</b><small>${cltTxt(p)}</small></div>${tagSrc(p)}</div>`).join("")}
+function majStatuts(){
+  const R=classer();
+  R.ret.forEach(t=>{if(t.st=="attente")t.st=R.pp?"a_payer":"a_payer"});
+  R.att.forEach(t=>{if(t.st=="a_payer")t.st="attente"});
+}
+function forfait(i){
+  const t=TR.teams[i];if(!confirm(`Forfait de ${t.a.nom} / ${t.b.nom} ?`))return;
+  if(t.st=="payee"){const d=DBJ[t.payeur];if(d)d.avoir=(d.avoir||0)+t.montant+t.avoirUtil;t.avoirDonne=t.montant+t.avoirUtil}
+  t.st="forfait";majStatuts();saveAll();render();
+}
+function payeSim(i){const t=TR.teams[i],tot=TR.prix*2,d=DBJ[t.payeur],av=Math.min((d&&d.avoir)||0,tot);if(d&&av)d.avoir-=av;t.st="payee";t.montant=tot-av;t.avoirUtil=av;saveAll();render()}
+function moja(){
+  if(!TR.teams.length)return;
+  TR.teams.forEach(t=>[t.a,t.b].forEach(p=>{const c=num(p.clt);if(!isNaN(c)&&Math.random()<.5){p.clt=String(Math.max(1,Math.round(c*(0.9+Math.random()*0.2))))}p.src="moja";if(DBJ[p.lic])DBJ[p.lic].clt=p.clt}));
+  saveAll();render();alert("Export Moja lu : les classements officiels remplacent les classements déclarés. Les têtes de série et les poules sont recalculées.");
+}
+function annuler(){if(!confirm("Annuler le tournoi ? Toutes les équipes payées sont remboursées."))return;TR.annule=true;TR.teams.forEach(t=>{if(t.st=="payee")t.rembourse=t.montant});saveAll();render()}
+function vueJA(){
+  majStatuts();const R=classer();
+  const opt=(arr,v)=>arr.map(x=>`<option${x==v?" selected":""}>${x}</option>`).join("");
+  const encaisse=TR.teams.filter(t=>t.st=="payee").reduce((s,t)=>s+t.montant,0);
+  const avoirs=Object.entries(DBJ).filter(([l,p])=>p.avoir>0);
+  const idx=t=>TR.teams.indexOf(t);
+  let h=`<div class="tt"><b>Inscriptions en ligne</b><small>Ce que tu verras dans Padel+, tout se remplit seul</small></div>
+  ${TR.annule?`<div class="msg er"><i>!</i><div>Tournoi annulé : ${eur(TR.teams.reduce((s,t)=>s+(t.rembourse||0),0))} remboursés aux équipes. <button class="lk" onclick="TR.annule=false;TR.teams.forEach(t=>delete t.rembourse);saveAll();render()">Annuler l’annulation (essai)</button></div></div>`:""}
+  <h3>Le tournoi</h3><div class="set">
+   <label>Catégorie<select onchange="TR.cat=this.value;saveAll();render()">${opt(["P25","P50","P100","P250","P500","P1000","P2000"],TR.cat)}</select></label>
+   <label>Genre<select onchange="TR.gen=this.value;saveAll();render()">${opt(["Messieurs","Dames","Mixte"],TR.gen)}</select></label>
+   <label>Date<input type="date" value="${TR.date}" onchange="TR.date=this.value;saveAll();render()"></label>
+   <label>Prix par joueur (€)<input type="number" min="0" value="${TR.prix}" onchange="TR.prix=Math.max(0,+this.value||0);saveAll();render()"></label>
+   <label>Équipes retenues<input type="number" min="4" max="64" value="${TR.max}" onchange="TR.max=Math.max(2,+this.value||16);saveAll();render()"></label>
+   <label>Têtes de série<select onchange="TR.nts=+this.value;saveAll();render()">${opt([0,2,4,8],TR.nts)}</select></label>
+   <label>Poules<select onchange="TR.p=+this.value;saveAll();render()">${opt([1,2,3,4,5,6,8],TR.p)}</select></label>
+  </div>
+  <p class="mu" style="margin-top:8px">${R.pp?"P500 et plus : paires retenues au poids de paire, paiement demandé aux équipes retenues.":"P25 à P250 : paires retenues par ordre d’inscription."} Ensuite tout est rangé par poids de paire, comme dans Padel+.</p>
+  <div class="kp"><div><b>${R.ret.length}/${TR.max}</b><small>équipes retenues</small></div><div><b>${R.att.length}</b><small>en attente</small></div><div><b>${eur(encaisse)}</b><small>encaissé</small></div></div>
+  <div class="row"><button class="btn ac" onclick="moja()">Lire mon export Moja</button></div>
+  <p class="mu" style="margin-top:6px">Après ta saisie dans Moja, l’export remplace les classements déclarés par les classements officiels.</p>`;
+  if(!TR.teams.length)h+=`<div class="card"><p class="mu" style="margin:0">Aucune inscription pour l’instant. Passe côté joueur pour inscrire une équipe, ou ajoute des équipes d’exemple.</p></div>`;
+  if(R.ts.length)h+=`<h3>Têtes de série</h3><div class="grid">`+R.ts.map((t,i)=>`<div class="eq"><div class="hd"><span class="tag tts">TS ${i+1}</span><span>poids ${fmtN(poids(t))}</span></div>${lignes(t)}<div class="ft">${stTag(t)}<button class="lk" onclick="forfait(${idx(t)})">Forfait</button></div></div>`).join("")+`</div>`;
+  if(R.P.some(p=>p.length))h+=`<h3>Poules</h3><div class="grid">`+R.P.map((p,i)=>`<div class="pool"><div class="ph" style="background:${PCOL[i%PCOL.length]}">Poule ${String.fromCharCode(65+i)}</div>${p.map(t=>`<div class="pe">${nomC(t.a)}<br>${nomC(t.b)}<div class="ft"><small>poids ${fmtN(poids(t))}</small>${stTag(t)}${t.st=="a_payer"?`<button class="lk" onclick="payeSim(${idx(t)})">Simuler le paiement</button>`:""}<button class="lk" onclick="forfait(${idx(t)})">Forfait</button></div></div>`).join("")||`<div class="pe"><small>vide</small></div>`}</div>`).join("")+`</div>`;
+  if(R.att.length)h+=`<h3>Liste d’attente</h3><div class="card">`+R.att.map((t,i)=>`<div class="pl"><div><b>${i+1}. ${nomC(t.a)} / ${nomC(t.b)}</b><small>poids ${fmtN(poids(t))}, pas encore payé</small></div></div>`).join("")+`</div>`;
+  if(R.forf.length)h+=`<h3>Forfaits</h3><div class="card">`+R.forf.map(t=>`<div class="pl"><div><b>${nomC(t.a)} / ${nomC(t.b)}</b><small>${t.avoirDonne?"avoir de "+eur(t.avoirDonne)+" donné à "+nomC(DBJ[t.payeur]||{}):"rien n’avait été payé"}</small></div></div>`).join("")+`</div>`;
+  if(avoirs.length)h+=`<h3>Avoirs en cours</h3><div class="card">`+avoirs.map(([l,p])=>`<div class="pl"><div><b>${nomC(p)}</b><small>à utiliser avant le ${fr(finSaison())}, sinon remboursé</small></div><b>${eur(p.avoir)}</b></div>`).join("")+`</div>`;
+  h+=`<div class="row" style="margin-top:14px"><button class="btn ou" onclick="exemples()">Ajouter 10 équipes d’exemple</button>${TR.annule?"":`<button class="btn ou" onclick="annuler()">Annuler le tournoi</button>`}<button class="btn ou" onclick="if(confirm('Effacer toutes les données de cet essai ?')){TR.teams=[];TR.annule=false;DBJ={};ME='';saveAll();reset();render()}">Tout effacer</button></div>
+  <p class="mu" style="margin-top:12px">Dans la vraie version, ces équipes arriveront directement dans l’onglet Équipes de ton tournoi Padel+. Le tirage, les têtes de série et les poules restent faits par Padel+, comme aujourd’hui.</p>`;
+  return h;
+}
+function exemples(){
+  const N=["MARTIN","BERNARD","PETIT","ROBERT","RICHARD","DURAND","LEROY","MOREAU","SIMON","LAURENT","LEFEBVRE","MICHEL","GARCIA","DAVID","BERTRAND","ROUX","VINCENT","FOURNIER","MOREL","GIRARD"];
+  const PH=["Thomas","Lucas","Hugo","Julien","Nicolas","Maxime","Antoine","Romain","Kevin","Alexandre"],PF=["Camille","Julie","Sarah","Manon","Chloé","Laura","Emma","Pauline","Marie","Léa"];
+  const n0=TR.teams.length;
+  for(let i=0;i<10;i++){
+    const sa=TR.gen=="Dames"?"F":"H",sb=TR.gen=="Messieurs"?"H":"F";
+    const cl=sx=>String((sx=="F"?150:1200)+Math.floor(Math.random()*(sx=="F"?2500:9000)));
+    const mk=(k,sx)=>{const lic=String(7000000+n0*20+i*2+k)+" X",nom=N[(n0+i*2+k)%20],pr=sx=="F"?PF[(i+k*3)%10]:PH[(i+k*5)%10],p={nom,prenom:pr,lic,sx,clt:cl(sx),tel:"0600000000",email:"exemple@mail.fr",src:"déclaré"};DBJ[lic]={...p,avoir:0};return p};
+    const a=mk(0,sa),b=mk(1,sb),full=classer().ret.length>=TR.max;
+    TR.teams.push({a,b,at:Date.now()+i,payeur:a.lic,st:full||parPoids()?"attente":"payee",montant:full||parPoids()?0:TR.prix*2,avoirUtil:0});
+  }
+  majStatuts();saveAll();render();
+}
+function render(){const m=document.getElementById("m");m.className=V=="a"?"wide":"";m.innerHTML=V=="a"?vueJA():vueJoueur()}
+render();
+</script>
+</body></html>

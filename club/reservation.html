@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Réserver une piste, Carré Padel</title>
+<meta name="claude:search" content="Page de réservation de pistes de padel pour les joueurs : choix du jour, de l’heure et de la piste parmi six pistes, prix affiché, paiement en ligne par lien du club ou sur place, confirmation avec adresse. Fond clair, bleu nuit et turquoise. Démonstration.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0b1226);--card:light-dark(#fff,#121b35);--ink:light-dark(#0b1030,#eef2fb);--mu:light-dark(#5d6679,#9aa5c4);--ln:light-dark(#e2e6ee,#26304f);--soft:light-dark(#eef1f6,#18223f);--acc:#14c8b4;--nav:#0b1030}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,-apple-system,system-ui,sans-serif;font-feature-settings:"tnum" 1}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,.price{font-family:"Schibsted Grotesk",Inter,sans-serif;letter-spacing:-.015em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{position:relative;height:clamp(190px,32vh,300px);overflow:hidden;background:var(--nav)}
+header img.ph{width:100%;height:100%;object-fit:cover;display:block}
+.bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--nav);color:#fff}
+.bar .lg{width:46px;height:46px;border-radius:10px;object-fit:cover;flex:none}
+.bar b{display:block;font-size:18px}.bar small{color:#aab3d4}
+.bar .pp{margin-left:auto;height:22px;width:auto;opacity:.95}
+main{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:clamp(26px,5vw,34px);margin:6px 0 4px;line-height:1.1}.sub{color:var(--mu);margin:0 0 16px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.days button{flex:none;scroll-snap-align:start;width:66px;border:1.5px solid var(--ln);background:var(--card);border-radius:10px;padding:8px 0;text-align:center;font-weight:600;min-height:62px}
+.days small{display:block;color:var(--mu);font-weight:500;font-size:12px}.days .on{background:var(--nav);color:#fff;border-color:var(--nav)}.days .on small{color:var(--acc)}
+.filt{display:flex;gap:8px;margin:14px 0 8px;flex-wrap:wrap}.filt button{border:1.5px solid var(--ln);background:var(--card);border-radius:8px;padding:8px 14px;font-weight:600;min-height:44px}.filt .on{background:var(--nav);color:#fff;border-color:var(--nav)}
+.slot{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-top:10px}
+.slot .h{font-weight:700;font-size:20px}.slot .free{color:var(--mu);font-size:14px}.slot .free b{color:var(--ink)}
+.dots{display:flex;gap:4px;margin-top:6px}.dots i{width:14px;height:6px;border-radius:3px;background:var(--acc)}.dots i.x{background:var(--ln)}
+.slot .price{font-size:20px;font-weight:700;text-align:right}.slot .price small{display:block;font:500 12px Inter,sans-serif;color:var(--mu)}
+.slot.full{opacity:.55}
+.btn{border:1.5px solid var(--ln);background:var(--card);border-radius:8px;padding:10px 16px;font-weight:600;min-height:46px}
+.btn.ac{background:var(--acc);border-color:var(--acc);color:#06231f}.btn.pr{background:var(--nav);border-color:var(--nav);color:#fff}
+.info{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.info div{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--mu)}.info b{display:block;color:var(--ink);font-size:15px}
+.info a{color:var(--ink);font-weight:600}
+.sheet{position:fixed;inset:0;background:rgba(8,12,34,.5);display:none;align-items:flex-end;justify-content:center;z-index:9}.sheet.on{display:flex}
+.sheet>div{background:var(--card);width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:20px 18px 26px;max-height:92vh;overflow-y:auto}
+@media(min-width:700px){.sheet{align-items:center}.sheet>div{border-radius:16px}}
+.sheet h2{margin:0 0 4px;font-size:24px}.fld{display:block;margin:12px 0}.fld small{display:block;color:var(--mu);font-weight:600;margin-bottom:4px}
+.fld input{width:100%;font-size:16px;padding:12px;border-radius:10px;border:1.5px solid var(--ln);background:var(--soft)}
+.pist{display:flex;gap:8px;flex-wrap:wrap}.pist button{border:1.5px solid var(--ln);background:var(--soft);border-radius:8px;padding:8px 12px;font-weight:600;min-height:44px}.pist .on{background:var(--nav);color:#fff;border-color:var(--nav)}.pist button:disabled{opacity:.35;text-decoration:line-through}
+.pay{display:grid;gap:8px}.pay button{text-align:left;border:1.5px solid var(--ln);background:var(--card);border-radius:10px;padding:12px 14px}.pay .on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.pay small{display:block;color:var(--mu)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 12px;font-weight:600}.tot b{font:700 28px "Schibsted Grotesk",sans-serif}
+.ok{text-align:center;padding:10px 0}.ok .c{width:64px;height:64px;border-radius:50%;background:var(--acc);display:grid;place-items:center;margin:0 auto 12px;color:#06231f;font-size:30px;font-weight:700}
+.demo{font-size:13px;color:var(--mu);margin-top:20px}
+@media(max-width:600px){.info{grid-template-columns:minmax(0,1fr)}.slot{grid-template-columns:64px minmax(0,1fr) auto}}
+</style>
+<header><img class="ph" src="img/carre-pistes.jpg" alt="Les pistes du Carré Padel"><div class="bar"><img class="lg" src="img/carre-logo.png" alt=""><div><b>Carré Padel</b><small>Moissy-Cramayel, 6 pistes panoramiques</small></div><img class="pp" src="img/padelplus-blanc.png" alt="Padel+"></div></header>
+<main>
+<h1>Réserver une piste</h1><p class="sub">Choisis ton jour et ton heure. La piste est à toi en trois gestes.</p>
+<div class="days" id="days"></div>
+<div class="filt" id="filt"></div>
+<div id="slots"></div>
+<div class="info"><div><b>Adresse</b>70 avenue Albert Einstein, 77550 Moissy-Cramayel<br><a href="https://www.google.com/maps/search/?api=1&query=Carr%C3%A9%20Padel%2070%20avenue%20Albert%20Einstein%20Moissy-Cramayel">Itinéraire</a></div><div><b>Téléphone</b>07 78 78 94 06<br>01 86 70 80 70</div><div><b>Club house</b>Bar, pizzas et boissons fraîches après le match</div></div>
+<p class="demo">Démonstration : créneaux d’exemple, aucune vraie réservation n’est enregistrée. Propulsé par Padel+.</p>
+</main>
+<div class="sheet" id="sh"><div id="shc"></div></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const JN=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."],MN=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const HRS=["9h00","10h30","12h00","13h30","15h00","16h30","18h00","19h30","21h00"];
+const today=new Date(2026,10,19);let di=0,flt="tout",pick=null;
+const D=i=>{const d=new Date(today);d.setDate(d.getDate()+i);return d};
+const we=d=>d.getDay()==0||d.getDay()==6;
+const price=(d,h)=>(we(d)||parseInt(h)>=18)?48:36;
+const taken=(i,c,p)=>{const v=(i*7+c*5+p*3+(c>=6?4:0)+(we(D(i))?3:0))%9;return v<(c>=6?6:we(D(i))?5:3)};
+function days(){$("days").innerHTML=[...Array(10).keys()].map(i=>{const d=D(i);return `<button class="${i==di?"on":""}" data-i="${i}">${i==0?"Auj.":JN[d.getDay()]}<small>${d.getDate()} ${MN[d.getMonth()]}</small></button>`}).join("")}
+function filt(){$("filt").innerHTML=[["tout","Toute la journée"],["matin","Matin"],["midi","Midi"],["soir","Soir"]].map(f=>`<button class="${flt==f[0]?"on":""}" data-f="${f[0]}">${f[1]}</button>`).join("")}
+function slots(){const d=D(di);const keep=(h,c)=>flt=="tout"||(flt=="matin"&&c<2)||(flt=="midi"&&c>=2&&c<5)||(flt=="soir"&&c>=5);
+$("slots").innerHTML=HRS.map((h,c)=>{if(!keep(h,c))return "";const free=[0,1,2,3,4,5].filter(p=>!taken(di,c,p));const pr=price(d,h);
+return `<div class="slot${free.length?"":" full"}"><div class="h">${h}</div><div><div class="free">${free.length?`<b>${free.length} piste${free.length>1?"s":""} libre${free.length>1?"s":""}</b> sur 6, 1 h 30`:"Complet"}</div><div class="dots">${[0,1,2,3,4,5].map(p=>`<i class="${taken(di,c,p)?"x":""}"></i>`).join("")}</div></div>${free.length?`<button class="btn ac" data-c="${c}"><span class="price" style="font-size:18px">${pr} €</span></button>`:`<span class="price" style="color:var(--mu);font-size:15px">Liste d’attente</span>`}</div>`}).join("")}
+function draw(){days();filt();slots()}
+$("days").onclick=e=>{const b=e.target.closest("button");if(!b)return;di=+b.dataset.i;draw()};
+$("filt").onclick=e=>{const b=e.target.closest("button");if(!b)return;flt=b.dataset.f;slots();filt()};
+$("slots").onclick=e=>{const b=e.target.closest("button[data-c]");if(!b)return;const c=+b.dataset.c;const free=[0,1,2,3,4,5].filter(p=>!taken(di,c,p));pick={c,p:free[0],pay:"ligne",nom:"",tel:""};sheetDraw()};
+function sheetDraw(){const d=D(di),h=HRS[pick.c],pr=price(d,h);
+$("shc").innerHTML=`<h2>${JN[d.getDay()].replace(".","")} ${d.getDate()} ${MN[d.getMonth()]}, ${h}</h2><p style="color:var(--mu);margin:0">1 h 30 de jeu, 4 joueurs, soit ${(pr/4).toLocaleString("fr-FR",{maximumFractionDigits:2})} € chacun</p>
+<div class="fld"><small>Piste</small><div class="pist" id="pist">${[0,1,2,3,4,5].map(p=>`<button data-p="${p}" class="${pick.p==p?"on":""}" ${taken(di,pick.c,p)?"disabled":""}>Piste ${p+1}</button>`).join("")}</div></div>
+<label class="fld"><small>NOM et prénom</small><input id="nm" value="${pick.nom}" autocomplete="name" placeholder="Ex. MARTIN Hugo"></label>
+<label class="fld"><small>Téléphone</small><input id="tl" value="${pick.tel}" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78"></label>
+<div class="fld"><small>Paiement</small><div class="pay" id="pay"><button data-v="ligne" class="${pick.pay=="ligne"?"on":""}"><b>Payer en ligne</b><small>Par le lien sécurisé du club, la piste est garantie</small></button><button data-v="place" class="${pick.pay=="place"?"on":""}"><b>Payer sur place</b><small>À l’accueil du club house, avant de jouer</small></button></div></div>
+<div class="tot"><span>Total de la piste</span><b>${pr} €</b></div><button class="btn ac" style="width:100%" id="go">Réserver la piste</button><button class="btn" style="width:100%;margin-top:8px" id="cl">Annuler</button>`;
+$("sh").classList.add("on");
+$("pist").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;pick.p=+b.dataset.p;save();sheetDraw()};
+$("pay").onclick=e=>{const b=e.target.closest("button");if(!b)return;pick.pay=b.dataset.v;save();sheetDraw()};
+$("cl").onclick=()=>$("sh").classList.remove("on");
+$("go").onclick=()=>{save();if(!pick.nom.trim()||pick.tel.replace(/\D/g,"").length<10){$("go").textContent="Indique ton nom et ton téléphone";return}
+$("shc").innerHTML=`<div class="ok"><div class="c">✓</div><h2>C’est réservé</h2><p style="color:var(--mu)">${JN[d.getDay()].replace(".","")} ${d.getDate()} ${MN[d.getMonth()]} à ${h}, piste ${pick.p+1}<br>${esc(pick.nom)}</p><p>${pick.pay=="ligne"?"Tu passes ensuite par le lien de paiement du club pour régler "+pr+" €.":"Tu règles "+pr+" € à l’accueil avant de jouer."}</p><p style="color:var(--mu);font-size:14px">70 avenue Albert Einstein, Moissy-Cramayel</p><button class="btn pr" style="width:100%" id="cl2">Terminer</button></div>`;
+$("cl2").onclick=()=>$("sh").classList.remove("on")}}
+function save(){const n=$("nm"),t=$("tl");if(n)pick.nom=n.value;if(t)pick.tel=t.value}
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("sh").onclick=e=>{if(e.target.id=="sh")$("sh").classList.remove("on")};
+draw();
+}
+</script></body></html>
